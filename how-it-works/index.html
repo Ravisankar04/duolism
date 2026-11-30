@@ -1,0 +1,1881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How It Works — The Walkthrough | DUOLISM</title>
+    <meta
+      name="description"
+      content="An interactive 3D walkthrough of how Duolism orchestrates autonomous AI agents, workflow automations, and digital marketing engines for scalable enterprise growth."
+    />
+    <meta property="og:title" content="How It Works — The Walkthrough | DUOLISM" />
+    <meta
+      property="og:description"
+      content="Explore the 7-chapter walkthrough: from operational busywork to autonomous AI agents, digital marketing flywheels, and measured ROI."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://duolism.com/how-it-works" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://duolism.com/how-it-works" />
+    <link rel="icon" type="image/png" href="/duolism-logo.png" />
+
+    <!-- Google Fonts: Cormorant Garamond, Inter, IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+      :root {
+        --bg: #f4ede0;
+        --bg-rgb: 244, 237, 224;
+        --sand: #e6d9c3;
+        --sand-rgb: 230, 217, 195;
+        --wine: #6d1a2e;
+        --wine-rgb: 109, 26, 46;
+        --wine-deep: #3e0b19;
+        --wine-deep-rgb: 62, 11, 25;
+        --wine-hl: #9b2d45;
+        --wine-hl-rgb: 155, 45, 69;
+        --ink: #2a0f16;
+        --ink-rgb: 42, 15, 22;
+        --champagne: #c9a66b;
+        --champagne-rgb: 201, 166, 107;
+        --line: rgba(109, 26, 46, 0.16);
+        --font-serif: 'Cormorant Garamond', Georgia, serif;
+        --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'IBM Plex Mono', monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        top: -60px;
+        left: 20px;
+        background: var(--wine);
+        color: #ffffff;
+        padding: 12px 20px;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        text-decoration: none;
+        z-index: 9999;
+        border-radius: 4px;
+        border: 1px solid var(--champagne);
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 20px;
+        outline: 2px solid var(--champagne);
+      }
+
+      /* Top Announcement Bar */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 38px;
+        background: var(--wine-deep);
+        color: var(--bg);
+        border-bottom: 1px solid rgba(201, 166, 107, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        z-index: 1000;
+      }
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .topbar-tag {
+        color: var(--champagne);
+        font-weight: 600;
+      }
+      .topbar-link {
+        color: var(--bg);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: color 0.2s ease;
+      }
+      .topbar-link:hover {
+        color: var(--champagne);
+      }
+
+      /* Navigation Header */
+      .nav-header {
+        position: fixed;
+        top: 38px;
+        left: 0;
+        right: 0;
+        height: 72px;
+        background: rgba(244, 237, 224, 0.94);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 36px;
+        z-index: 990;
+        transition: transform 0.3s ease, background 0.3s ease;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+      .nav-brand-img {
+        height: 32px;
+        width: auto;
+        display: block;
+      }
+      .nav-brand-text {
+        font-family: var(--font-serif);
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-link {
+        font-family: var(--font-body);
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+        position: relative;
+        padding: 6px 0;
+        transition: color 0.2s ease;
+      }
+      .nav-link:hover {
+        color: var(--wine);
+      }
+      .nav-link.active {
+        color: var(--wine);
+        font-weight: 600;
+      }
+      .nav-link.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--wine);
+      }
+      .nav-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 40px;
+        padding: 0 22px;
+        background: var(--wine);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 11.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1px solid var(--champagne);
+        border-radius: 2px;
+        transition: all 0.25s ease;
+      }
+      .nav-cta:hover {
+        background: var(--wine-hl);
+        box-shadow: 0 4px 16px rgba(109, 26, 46, 0.25);
+        transform: translateY(-1px);
+      }
+
+      /* 3D Walkthrough Viewport & Container */
+      .walkthrough-wrapper {
+        position: relative;
+        width: 100%;
+      }
+
+      /* Fixed 3D Canvas Canvas Scene */
+      .canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: 10;
+        pointer-events: none;
+      }
+      #webgl-canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Scroll Track that drives GSAP ScrollTrigger */
+      .scroll-track {
+        position: relative;
+        height: 700vh; /* 7 chapters x 100vh */
+        z-index: 20;
+        pointer-events: none;
+      }
+
+      /* HUD Overlay (Fixed Real HTML Elements) */
+      .hud-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 30;
+      }
+
+      /* Progress Rail (Left side desktop) */
+      .progress-rail {
+        position: absolute;
+        left: 36px;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px 16px;
+        background: rgba(244, 237, 224, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(62, 11, 25, 0.06);
+      }
+      .progress-rail-title {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--champagne);
+        font-weight: 600;
+        margin: 6px auto;
+      }
+      .rail-dots {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        align-items: center;
+      }
+      .rail-dot-btn {
+        background: transparent;
+        border: none;
+        padding: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: relative;
+      }
+      .rail-dot-btn:focus-visible {
+        outline: 2px solid var(--wine);
+        border-radius: 50%;
+      }
+      .rail-dot-circle {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid var(--wine);
+        background: transparent;
+        transition: all 0.25s ease;
+      }
+      .rail-dot-btn.active .rail-dot-circle {
+        background: var(--wine);
+        transform: scale(1.35);
+        box-shadow: 0 0 10px rgba(155, 45, 69, 0.6);
+        border-color: var(--champagne);
+      }
+      .rail-dot-tooltip {
+        position: absolute;
+        left: 28px;
+        white-space: nowrap;
+        background: var(--wine-deep);
+        color: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        padding: 4px 10px;
+        border-radius: 2px;
+        border: 1px solid var(--champagne);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-4px);
+        transition: all 0.2s ease;
+      }
+      .rail-dot-btn:hover .rail-dot-tooltip,
+      .rail-dot-btn:focus .rail-dot-tooltip {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Chapter Stage Cards (Right side or adaptive center) */
+      .chapter-stage {
+        position: absolute;
+        right: 8%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: min(480px, calc(100vw - 80px));
+        pointer-events: auto;
+      }
+      .chapter-card {
+        background: rgba(244, 237, 224, 0.94);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(201, 166, 107, 0.4);
+        border-left: 3px solid var(--wine);
+        padding: 38px 42px;
+        border-radius: 4px;
+        box-shadow: 0 24px 60px rgba(62, 11, 25, 0.08),
+          0 2px 10px rgba(201, 166, 107, 0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(24px);
+        transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.5s;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+      }
+      .chapter-card.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        position: relative;
+      }
+
+      .card-header-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+      }
+      .card-num {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--champagne);
+        text-transform: uppercase;
+      }
+      .card-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        background: rgba(109, 26, 46, 0.08);
+        border: 1px solid rgba(109, 26, 46, 0.2);
+        color: var(--wine);
+        font-family: var(--font-mono);
+        font-size: 10.5px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border-radius: 20px;
+        font-weight: 600;
+      }
+      .card-title {
+        font-family: var(--font-serif);
+        font-size: clamp(28px, 3.2vw, 40px);
+        line-height: 1.15;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0 0 16px 0;
+        letter-spacing: -0.01em;
+      }
+      .card-body {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: rgba(42, 15, 22, 0.88);
+        margin: 0 0 24px 0;
+        font-weight: 400;
+      }
+      .card-body strong {
+        color: var(--wine);
+        font-weight: 600;
+      }
+      .card-action-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 14px;
+      }
+      .card-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--wine);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 12px 24px;
+        border: 1px solid var(--champagne);
+        border-radius: 2px;
+        transition: all 0.25s ease;
+      }
+      .card-btn-primary:hover {
+        background: var(--wine-hl);
+        box-shadow: 0 6px 20px rgba(109, 26, 46, 0.3);
+        transform: translateY(-1px);
+      }
+      .card-step-hint {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(42, 15, 22, 0.6);
+        letter-spacing: 0.04em;
+      }
+
+      /* Keyboard Nav & Scroll indicator */
+      .hud-footer-controls {
+        position: absolute;
+        bottom: 28px;
+        left: 36px;
+        right: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: auto;
+      }
+      .scroll-invitation {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--wine);
+        background: rgba(244, 237, 224, 0.9);
+        padding: 8px 16px;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+      }
+      .scroll-mouse-icon {
+        width: 14px;
+        height: 22px;
+        border: 1.5px solid var(--wine);
+        border-radius: 8px;
+        position: relative;
+      }
+      .scroll-mouse-wheel {
+        position: absolute;
+        top: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 5px;
+        background: var(--wine);
+        border-radius: 1px;
+        animation: scrollWheelPulse 1.6s infinite ease-in-out;
+      }
+      @keyframes scrollWheelPulse {
+        0% {
+          transform: translate(-50%, 0);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(-50%, 8px);
+          opacity: 0;
+        }
+      }
+      .keyboard-hints {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(42, 15, 22, 0.7);
+      }
+      .key-badge {
+        display: inline-block;
+        padding: 2px 7px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        font-weight: 600;
+        color: var(--wine);
+      }
+
+      /* Stacked Fallback Layout (for Reduced Motion or WebGL Disabled) */
+      .fallback-content {
+        display: none;
+        max-width: 1080px;
+        margin: 120px auto 80px;
+        padding: 0 28px;
+      }
+      .fallback-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+      .fallback-tag {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--champagne);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .fallback-title {
+        font-family: var(--font-serif);
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 1.1;
+        color: var(--ink);
+        margin: 0 0 18px;
+      }
+      .fallback-subtitle {
+        font-size: 18px;
+        color: rgba(42, 15, 22, 0.8);
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      .fallback-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+      .fallback-card {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--wine);
+        padding: 40px;
+        border-radius: 4px;
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 28px;
+        box-shadow: 0 10px 30px rgba(62, 11, 25, 0.04);
+      }
+      .fallback-card-num {
+        font-family: var(--font-serif);
+        font-size: 44px;
+        font-weight: 700;
+        color: var(--champagne);
+        line-height: 1;
+      }
+      .fallback-card-content h3 {
+        font-family: var(--font-serif);
+        font-size: 28px;
+        margin: 0 0 12px;
+        color: var(--ink);
+      }
+      .fallback-card-content p {
+        font-size: 16px;
+        line-height: 1.6;
+        color: rgba(42, 15, 22, 0.85);
+        margin: 0 0 16px;
+      }
+
+      /* Site Footer */
+      .site-footer {
+        background: var(--wine-deep);
+        color: var(--bg);
+        border-top: 1px solid rgba(201, 166, 107, 0.35);
+        padding: 60px 48px 40px;
+        position: relative;
+        z-index: 50;
+      }
+      .footer-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+      }
+      .footer-brand h4 {
+        font-family: var(--font-serif);
+        font-size: 26px;
+        margin: 0 0 12px 0;
+        color: var(--bg);
+      }
+      .footer-brand p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: rgba(244, 237, 224, 0.75);
+        max-width: 360px;
+        margin: 0 0 20px 0;
+      }
+      .footer-col h5 {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--champagne);
+        margin: 0 0 16px 0;
+      }
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        color: rgba(244, 237, 224, 0.8);
+        text-decoration: none;
+        font-size: 13.5px;
+        transition: color 0.2s ease;
+      }
+      .footer-col a:hover {
+        color: var(--champagne);
+      }
+      .footer-bottom {
+        max-width: 1240px;
+        margin: 40px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid rgba(244, 237, 224, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: rgba(244, 237, 224, 0.6);
+      }
+
+      /* Responsive Media Queries */
+      @media (max-width: 1024px) {
+        .chapter-stage {
+          right: 5%;
+          width: 440px;
+        }
+        .progress-rail {
+          left: 18px;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .topbar {
+          padding: 0 16px;
+          font-size: 10px;
+        }
+        .nav-header {
+          padding: 0 16px;
+          height: 64px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .progress-rail {
+          top: auto;
+          bottom: 74px;
+          left: 50%;
+          transform: translateX(-50%);
+          flex-direction: row;
+          padding: 8px 16px;
+          border-radius: 20px;
+        }
+        .progress-rail-title {
+          display: none;
+        }
+        .rail-dots {
+          flex-direction: row;
+          gap: 12px;
+        }
+        .chapter-stage {
+          right: 0;
+          left: 0;
+          top: 18%;
+          transform: none;
+          width: calc(100vw - 32px);
+          margin: 0 auto;
+        }
+        .chapter-card {
+          padding: 24px 22px;
+        }
+        .card-title {
+          font-size: 26px;
+        }
+        .card-body {
+          font-size: 14px;
+        }
+        .hud-footer-controls {
+          left: 16px;
+          right: 16px;
+          bottom: 16px;
+        }
+        .keyboard-hints {
+          display: none;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Reduced motion or WebGL disabled rule */
+      @media (prefers-reduced-motion: reduce) {
+        .canvas-container,
+        .scroll-track,
+        .hud-overlay {
+          display: none !important;
+        }
+        .fallback-content {
+          display: block !important;
+        }
+      }
+      body.no-webgl .canvas-container,
+      body.no-webgl .scroll-track,
+      body.no-webgl .hud-overlay {
+        display: none !important;
+      }
+      body.no-webgl .fallback-content {
+        display: block !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+    <aside class="topbar" aria-label="Announcement">
+      <div class="topbar-left">
+        <span class="topbar-tag">THE WALKTHROUGH</span>
+        <span>• Autonomous AI Systems &amp; Growth Ops</span>
+      </div>
+      <a href="/contact" class="topbar-link">
+        Book Architecture Audit <span>→</span>
+      </a>
+    </aside>
+
+    <!-- Navigation Header -->
+    <header class="nav-header" role="banner">
+      <a href="/" class="nav-brand" aria-label="Duolism Home">
+        <img src="/duolism-logo.png" alt="Duolism Logo" class="nav-brand-img" />
+        <span class="nav-brand-text">DUOLISM</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/how-it-works" class="nav-link active" aria-current="page">How it works</a>
+        <a href="/#product" class="nav-link">Capabilities</a>
+        <a href="/#process" class="nav-link">Process</a>
+        <a href="/contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="/contact" class="nav-cta">Scope Project <span>→</span></a>
+    </header>
+
+    <!-- Main Content Anchor -->
+    <main id="main-content" class="walkthrough-wrapper" tabIndex="-1">
+      <!-- 3D WebGL Canvas Layer -->
+      <div class="canvas-container" aria-hidden="true">
+        <canvas id="webgl-canvas"></canvas>
+      </div>
+
+      <!-- Long Scroll Track to drive continuous camera movement -->
+      <div class="scroll-track" aria-hidden="true"></div>
+
+      <!-- Live Interactive HUD & Editorial Chapter Cards -->
+      <div class="hud-overlay" role="region" aria-label="Interactive 3D Walkthrough Chapters">
+        <!-- Vertical Chapter Progress Rail -->
+        <nav class="progress-rail" aria-label="Walkthrough Chapter Navigator">
+          <span class="progress-rail-title">CHAPTERS</span>
+          <div class="rail-dots" role="tablist">
+            <button
+              type="button"
+              class="rail-dot-btn active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="card-ch1"
+              data-target-chapter="0"
+              aria-label="Chapter 1: Busywork"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">01. Operational Busywork</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch2"
+              data-target-chapter="1"
+              aria-label="Chapter 2: Workflow Mapping"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">02. Flow Mapping</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch3"
+              data-target-chapter="2"
+              aria-label="Chapter 3: Triggers & AI Wiring"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">03. Logic & Wiring</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch4"
+              data-target-chapter="3"
+              aria-label="Chapter 4: Always-on Agents"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">04. Always-On Agents</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch5"
+              data-target-chapter="4"
+              aria-label="Chapter 5: Digital Marketing Flywheel"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">05. Growth Engine</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch6"
+              data-target-chapter="5"
+              aria-label="Chapter 6: Measured ROI"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">06. Telemetry & Metrics</span>
+            </button>
+            <button
+              type="button"
+              class="rail-dot-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="card-ch7"
+              data-target-chapter="6"
+              aria-label="Chapter 7: Calm & Scale"
+            >
+              <span class="rail-dot-circle"></span>
+              <span class="rail-dot-tooltip">07. Orderly Scale</span>
+            </button>
+          </div>
+        </nav>
+
+        <!-- Chapter Stage: Editorial HTML Content Cards -->
+        <div class="chapter-stage">
+          <!-- CHAPTER 1 -->
+          <article id="card-ch1" class="chapter-card active" role="tabpanel" aria-label="Chapter 1">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 01 / 07</span>
+              <span class="card-chip">STATUS QUO</span>
+            </div>
+            <h1 class="card-title">Your business runs on busywork.</h1>
+            <p class="card-body">
+              Leads wait in inboxes, follow-ups get forgotten, and your team copies data between tabs.
+              High-value knowledge workers lose 40% of their week to repetitive data transfers, manual routing, and fragmented communication.
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Scroll down to see the transformation ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 2 -->
+          <article id="card-ch2" class="chapter-card" role="tabpanel" aria-label="Chapter 2">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 02 / 07</span>
+              <span class="card-chip">WORKFLOW ARCHITECTURE</span>
+            </div>
+            <h2 class="card-title">We map how work really flows.</h2>
+            <p class="card-body">
+              In a free audit we map every repetitive step and choose what to automate first.
+              The chaotic scatter snaps into a structured node topology—identifying bottlenecks, validation rules, and high-impact leverage points.
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Discovering trigger points ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 3 -->
+          <article id="card-ch3" class="chapter-card" role="tabpanel" aria-label="Chapter 3">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 03 / 07</span>
+              <span class="card-chip">AUTONOMOUS WIRING</span>
+            </div>
+            <h2 class="card-title">Triggers, logic and AI, wired together.</h2>
+            <p class="card-body">
+              Glowing wine-red pulses travel through glass conduits from initial customer triggers, through autonomous AI agent orbs, directly into your CRM, email sequences, and ERP databases.
+              Zero manual copying. Pure deterministic execution with cognitive reasoning.
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Deploying agent nodes ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 4 -->
+          <article id="card-ch4" class="chapter-card" role="tabpanel" aria-label="Chapter 4">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 04 / 07</span>
+              <span class="card-chip">ALWAYS-ON EXECUTION</span>
+            </div>
+            <h2 class="card-title">Agents that never sleep.</h2>
+            <p class="card-body">
+              A lead arrives, a conversational agent replies in seconds, the lead is qualified through custom company logic, and a calendar slot is booked automatically.
+              <strong>Every enquiry answered in under a minute, day or night.</strong>
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Scaling with inbound channels ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 5 -->
+          <article id="card-ch5" class="chapter-card" role="tabpanel" aria-label="Chapter 5">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 05 / 07</span>
+              <span class="card-chip">INBOUND FLYWHEEL</span>
+            </div>
+            <h2 class="card-title">Marketing that feeds the machine.</h2>
+            <p class="card-body">
+              Content and social media that bring the right people in.
+              A central publishing orb distributes multi-channel assets into the market while audience particle streams are funneled straight into your automated nurture workflows.
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Real-time telemetry ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 6 -->
+          <article id="card-ch6" class="chapter-card" role="tabpanel" aria-label="Chapter 6">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 06 / 07</span>
+              <span class="card-chip">EXAMPLE TELEMETRY</span>
+            </div>
+            <h2 class="card-title">We measure everything.</h2>
+            <p class="card-body">
+              Weekly reports show hours saved, leads captured, and pipeline influenced.
+              Every pipeline run is monitored with granular telemetry, error-correction hooks, and executive visibility.
+              <br /><small style="display:inline-block; margin-top:8px; color:rgba(42,15,22,0.65); font-style:italic;">* Illustrated metrics represent example architectural benchmarks.</small>
+            </p>
+            <div class="card-action-row">
+              <span class="card-step-hint">Arriving at calm scale ↓</span>
+            </div>
+          </article>
+
+          <!-- CHAPTER 7 -->
+          <article id="card-ch7" class="chapter-card" role="tabpanel" aria-label="Chapter 7">
+            <div class="card-header-meta">
+              <span class="card-num">CHAPTER 07 / 07</span>
+              <span class="card-chip">CONTINUOUS SCALE</span>
+            </div>
+            <h2 class="card-title">Calm, ordered, growing.</h2>
+            <p class="card-body">
+              The operational chaos resolves into an elegant ordered structure. Your business runs reliably with intelligent autonomy, giving your leadership the freedom to focus on strategic growth.
+            </p>
+            <div class="card-action-row">
+              <a href="/contact" class="card-btn-primary">
+                Book your free automation audit <span>→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Controls & Navigation Indicators -->
+        <footer class="hud-footer-controls">
+          <div class="scroll-invitation">
+            <div class="scroll-mouse-icon" aria-hidden="true">
+              <div class="scroll-mouse-wheel"></div>
+            </div>
+            <span>Scroll or Drag to Walk Through</span>
+          </div>
+
+          <div class="keyboard-hints" aria-hidden="true">
+            <span>Use keys:</span>
+            <span class="key-badge">↑ / ↓</span>
+            <span class="key-badge">1 — 7</span>
+            <span>to navigate chapters</span>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Fallback Static Stacked Layout for Reduced-Motion & Non-WebGL environments -->
+      <section class="fallback-content" aria-label="Static Walkthrough Guide">
+        <div class="fallback-header">
+          <div class="fallback-tag">HOW IT WORKS — EDITORIAL GUIDE</div>
+          <h1 class="fallback-title">From Operational Friction to Autonomous Elegance</h1>
+          <p class="fallback-subtitle">
+            Walk through how Duolism unites cognitive AI agents, deterministic workflow logic, and targeted digital marketing into an always-on growth engine.
+          </p>
+        </div>
+
+        <div class="fallback-grid">
+          <article class="fallback-card">
+            <div class="fallback-card-num">01</div>
+            <div class="fallback-card-content">
+              <h3>Your business runs on busywork.</h3>
+              <p>Leads wait in inboxes, follow-ups get forgotten, and your team copies data between tabs.</p>
+              <span class="card-chip">Status Quo</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">02</div>
+            <div class="fallback-card-content">
+              <h3>We map how work really flows.</h3>
+              <p>In a free audit we map every repetitive step and choose what to automate first.</p>
+              <span class="card-chip">Workflow Architecture</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">03</div>
+            <div class="fallback-card-content">
+              <h3>Triggers, logic and AI, wired together.</h3>
+              <p>Glowing wine-red pulses travel through glass conduits from triggers through an AI agent orb to actions (CRM, email, calendar).</p>
+              <span class="card-chip">Autonomous Wiring</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">04</div>
+            <div class="fallback-card-content">
+              <h3>Agents that never sleep.</h3>
+              <p>Every enquiry answered in under a minute, day or night. Instant qualification and calendar booking.</p>
+              <span class="card-chip">Always-On Execution</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">05</div>
+            <div class="fallback-card-content">
+              <h3>Marketing that feeds the machine.</h3>
+              <p>Content and social media that bring the right people in, funneled into automated qualification.</p>
+              <span class="card-chip">Inbound Flywheel</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">06</div>
+            <div class="fallback-card-content">
+              <h3>We measure everything.</h3>
+              <p>Weekly reports show hours saved, leads captured, and pipeline influenced. (Example data telemetry).</p>
+              <span class="card-chip">Example Telemetry</span>
+            </div>
+          </article>
+
+          <article class="fallback-card">
+            <div class="fallback-card-num">07</div>
+            <div class="fallback-card-content">
+              <h3>Calm, ordered, growing.</h3>
+              <p>The system resolves into scalable, calm operations. Book your free automation audit.</p>
+              <div style="margin-top: 18px;">
+                <a href="/contact" class="card-btn-primary">Book your free automation audit →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global Site Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <h4>DUOLISM</h4>
+          <p>
+            Autonomous AI automation, multi-agent systems, and digital marketing engines built for quiet luxury and high-leverage business growth.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 12px; color: var(--champagne);">
+            EST. 2026 · AI AUTOMATION AGENCY
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/how-it-works">How It Works</a></li>
+            <li><a href="/#product">Capabilities</a></li>
+            <li><a href="/#process">Process</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="/contact?service=automation">Autonomous AI Agents</a></li>
+            <li><a href="/contact?service=automation">Workflow Integrations</a></li>
+            <li><a href="/contact?service=marketing">Digital Marketing Growth</a></li>
+            <li><a href="/contact?service=both">Full Architecture Audit</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:hello@duolism.com">hello@duolism.com</a></li>
+            <li><a href="/contact">Book Discovery Call</a></li>
+            <li><span style="color:rgba(244,237,224,0.6);">Mon – Fri · 09:00–18:00 EST</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 DUOLISM. All rights reserved.</div>
+        <div style="color: var(--champagne);">Quiet Luxury &amp; Intelligent Automation</div>
+      </div>
+    </footer>
+
+    <!-- Three.js 3D Walkthrough Implementation Script -->
+    <script type="module">
+      import * as THREE from 'three';
+
+      // Feature detection & Reduced Motion Check
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function isWebGLAvailable() {
+        try {
+          const canvas = document.createElement('canvas');
+          return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (prefersReducedMotion || !isWebGLAvailable()) {
+        document.body.classList.add('no-webgl');
+        console.info('Walkthrough: Reduced motion or WebGL unavailable. Loaded luxury stacked fallback.');
+      } else {
+        initWalkthrough();
+      }
+
+      function initWalkthrough() {
+        const canvas = document.getElementById('webgl-canvas');
+        if (!canvas) return;
+
+        // Scene setup
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf4ede0); // Warm ivory/beige background
+        scene.fog = new THREE.FogExp2(0xf4ede0, 0.024);
+
+        // Camera setup
+        const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 1.8, 12);
+
+        // Renderer setup
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance'
+        });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.05;
+
+        // Warm Key Light, Ambient, and Rim Light
+        const ambientLight = new THREE.AmbientLight(0xf4ede0, 1.1);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff3e0, 2.2);
+        keyLight.position.set(8, 14, 10);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x9b2d45, 1.4); // Wine highlight rim
+        rimLight.position.set(-10, 8, -8);
+        scene.add(rimLight);
+
+        // Procedural Stone Floor with soft shadow & champagne hairlines
+        const floorGeo = new THREE.PlaneGeometry(120, 120, 32, 32);
+        const floorMat = new THREE.MeshStandardMaterial({
+          color: 0xf4ede0,
+          roughness: 0.88,
+          metalness: 0.02
+        });
+        const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.y = -3.2;
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        // Champagne hairline architectural grid
+        const gridHelper = new THREE.GridHelper(80, 40, 0xc9a66b, 0xe6d9c3);
+        gridHelper.position.y = -3.19;
+        gridHelper.material.opacity = 0.35;
+        gridHelper.material.transparent = true;
+        scene.add(gridHelper);
+
+        // Luxury Materials Palette
+        const wineGlassMat = new THREE.MeshPhysicalMaterial({
+          color: 0x6d1a2e,
+          transmission: 0.88,
+          opacity: 1,
+          transparent: true,
+          roughness: 0.12,
+          metalness: 0.05,
+          ior: 1.52,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.1,
+          attenuationColor: new THREE.Color(0x3e0b19),
+          attenuationDistance: 1.8
+        });
+
+        const champagneMat = new THREE.MeshStandardMaterial({
+          color: 0xc9a66b,
+          metalness: 0.85,
+          roughness: 0.25
+        });
+
+        const glowingWineMat = new THREE.MeshBasicMaterial({
+          color: 0x9b2d45
+        });
+
+        const ivoryCardMat = new THREE.MeshStandardMaterial({
+          color: 0xfffcf7,
+          roughness: 0.35,
+          metalness: 0.05
+        });
+
+        // ==========================================
+        // 7 CHAPTER PROCEDURAL 3D ARTIFACT GROUPS
+        // ==========================================
+
+        // GROUP 1: "Busywork" - Scattered drifting cards
+        const groupCh1 = new THREE.Group();
+        groupCh1.position.set(-1.5, 0.2, 0);
+        scene.add(groupCh1);
+
+        const cardGeo = new THREE.BoxGeometry(1.2, 0.8, 0.04);
+        const ch1Cards = [];
+        const cardTypes = ['LEAD', 'INVOICE', 'EMAIL', 'DM'];
+
+        // Helper to create card canvas texture with subtle text/lines
+        function createCardTexture(label) {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 180;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, 256, 180);
+          ctx.strokeStyle = '#C9A66B';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(4, 4, 248, 172);
+
+          ctx.fillStyle = '#6D1A2E';
+          ctx.font = 'bold 20px "IBM Plex Mono", monospace';
+          ctx.fillText(label, 24, 38);
+
+          ctx.fillStyle = 'rgba(42, 15, 22, 0.35)';
+          for (let i = 0; i < 4; i++) {
+            ctx.fillRect(24, 60 + i * 22, 160 + (i % 2) * 40, 6);
+          }
+          return new THREE.CanvasTexture(c);
+        }
+
+        for (let i = 0; i < 16; i++) {
+          const type = cardTypes[i % cardTypes.length];
+          const mat = new THREE.MeshStandardMaterial({
+            map: createCardTexture(type),
+            roughness: 0.4,
+            metalness: 0.1
+          });
+          const card = new THREE.Mesh(cardGeo, mat);
+          card.castShadow = true;
+          // Initial scattered distribution
+          card.position.set(
+            (Math.random() - 0.5) * 5.5,
+            (Math.random() - 0.5) * 3.5,
+            (Math.random() - 0.5) * 4.5
+          );
+          card.rotation.set(
+            Math.random() * Math.PI,
+            Math.random() * Math.PI,
+            Math.random() * Math.PI
+          );
+          card.userData = {
+            initPos: card.position.clone(),
+            initRot: card.rotation.clone(),
+            targetPos: new THREE.Vector3(
+              ((i % 4) - 1.5) * 1.6,
+              (Math.floor(i / 4) - 1.5) * 1.1,
+              0
+            ),
+            driftSpeed: 0.3 + Math.random() * 0.5
+          };
+          groupCh1.add(card);
+          ch1Cards.push(card);
+        }
+
+        // GROUP 2: "Workflow Mapping" - Clean snap node graph
+        const groupCh2 = new THREE.Group();
+        groupCh2.position.set(-1.2, 0, 0);
+        groupCh2.visible = false;
+        scene.add(groupCh2);
+
+        const nodeGeo = new THREE.CylinderGeometry(0.35, 0.35, 0.12, 32);
+        const nodeMat = wineGlassMat.clone();
+        const nodes = [];
+        const nodePositions = [
+          [-2.2, 1.2, 0], [-2.2, -0.2, 0], [-2.2, -1.6, 0], // Inputs
+          [0, 0.6, 0], [0, -0.8, 0],                          // Core Logic
+          [2.2, 1.2, 0], [2.2, -0.2, 0], [2.2, -1.6, 0]     // Outputs
+        ];
+
+        nodePositions.forEach((pos) => {
+          const n = new THREE.Mesh(nodeGeo, nodeMat);
+          n.rotation.x = Math.PI / 2;
+          n.position.set(pos[0], pos[1], pos[2]);
+          n.castShadow = true;
+          groupCh2.add(n);
+          nodes.push(n);
+        });
+
+        // Connecting champagne graph lines
+        const lineMat = new THREE.LineBasicMaterial({
+          color: 0xc9a66b,
+          transparent: true,
+          opacity: 0.85
+        });
+        const lineGeo = new THREE.BufferGeometry();
+        const linePts = [];
+        // Connect inputs to middle, middle to outputs
+        linePts.push(
+          new THREE.Vector3(-2.2, 1.2, 0), new THREE.Vector3(0, 0.6, 0),
+          new THREE.Vector3(-2.2, -0.2, 0), new THREE.Vector3(0, 0.6, 0),
+          new THREE.Vector3(-2.2, -1.6, 0), new THREE.Vector3(0, -0.8, 0),
+          new THREE.Vector3(0, 0.6, 0), new THREE.Vector3(2.2, 1.2, 0),
+          new THREE.Vector3(0, 0.6, 0), new THREE.Vector3(2.2, -0.2, 0),
+          new THREE.Vector3(0, -0.8, 0), new THREE.Vector3(2.2, -1.6, 0)
+        );
+        lineGeo.setFromPoints(linePts);
+        const graphLines = new THREE.LineSegments(lineGeo, lineMat);
+        groupCh2.add(graphLines);
+
+        // GROUP 3: "Triggers & AI Wiring" - Glass tubes & pulsing wine packets
+        const groupCh3 = new THREE.Group();
+        groupCh3.position.set(-1.0, 0, 0);
+        groupCh3.visible = false;
+        scene.add(groupCh3);
+
+        // Central Agent Orb
+        const agentOrbGeo = new THREE.SphereGeometry(0.85, 48, 48);
+        const agentOrb = new THREE.Mesh(agentOrbGeo, wineGlassMat);
+        agentOrb.castShadow = true;
+        groupCh3.add(agentOrb);
+
+        const innerCoreGeo = new THREE.IcosahedronGeometry(0.42, 2);
+        const innerCore = new THREE.Mesh(innerCoreGeo, champagneMat);
+        groupCh3.add(innerCore);
+
+        // Glass Conduit Tubes radiating to actions
+        const tubeMat = wineGlassMat.clone();
+        tubeMat.transmission = 0.94;
+        const conduitCurves = [
+          new THREE.LineCurve3(new THREE.Vector3(-3.2, 0, 0), new THREE.Vector3(-0.85, 0, 0)),
+          new THREE.LineCurve3(new THREE.Vector3(0.85, 0.4, 0), new THREE.Vector3(2.8, 1.4, 0)),
+          new THREE.LineCurve3(new THREE.Vector3(0.85, 0, 0), new THREE.Vector3(3.0, 0, 0)),
+          new THREE.LineCurve3(new THREE.Vector3(0.85, -0.4, 0), new THREE.Vector3(2.8, -1.4, 0))
+        ];
+
+        conduitCurves.forEach((curve) => {
+          const tubeGeo = new THREE.TubeGeometry(curve, 20, 0.12, 16, false);
+          const tube = new THREE.Mesh(tubeGeo, tubeMat);
+          groupCh3.add(tube);
+        });
+
+        // Glowing pulse packets
+        const pulses = [];
+        const pulseGeo = new THREE.SphereGeometry(0.12, 16, 16);
+        for (let i = 0; i < 6; i++) {
+          const p = new THREE.Mesh(pulseGeo, glowingWineMat);
+          groupCh3.add(p);
+          pulses.push({
+            mesh: p,
+            curveIndex: i % conduitCurves.length,
+            progress: Math.random()
+          });
+        }
+
+        // GROUP 4: "Always-On Agents" - Lead conversation, qualification ring, booking tile
+        const groupCh4 = new THREE.Group();
+        groupCh4.position.set(-1.0, 0, 0);
+        groupCh4.visible = false;
+        scene.add(groupCh4);
+
+        // Chat bubble faceted 3D card
+        const bubbleGeo = new THREE.BoxGeometry(1.6, 1.0, 0.14);
+        const chatBubble = new THREE.Mesh(bubbleGeo, ivoryCardMat);
+        chatBubble.position.set(-1.6, 0.4, 0);
+        chatBubble.castShadow = true;
+        groupCh4.add(chatBubble);
+
+        // Qualification ring (spinning torus)
+        const ringGeo = new THREE.TorusGeometry(0.8, 0.06, 16, 64);
+        const qualRing = new THREE.Mesh(ringGeo, champagneMat);
+        qualRing.position.set(0.6, 0.4, 0);
+        groupCh4.add(qualRing);
+
+        // Calendar slot locked tile
+        const calGeo = new THREE.BoxGeometry(1.4, 1.4, 0.1);
+        const calTile = new THREE.Mesh(calGeo, wineGlassMat);
+        calTile.position.set(2.4, -0.2, 0);
+        calTile.castShadow = true;
+        groupCh4.add(calTile);
+
+        // GROUP 5: "Marketing Flywheel" - Central content radiating to abstract social icons & funnel
+        const groupCh5 = new THREE.Group();
+        groupCh5.position.set(-1.0, 0, 0);
+        groupCh5.visible = false;
+        scene.add(groupCh5);
+
+        // Central content orb
+        const contentOrb = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.7, 1),
+          wineGlassMat
+        );
+        contentOrb.position.set(-1.8, 1.0, 0);
+        groupCh5.add(contentOrb);
+
+        // 4 Abstract geometric social icons (no real logos)
+        const icon1 = new THREE.Mesh(new THREE.OctahedronGeometry(0.35), champagneMat);
+        icon1.position.set(-3.2, 2.2, 0);
+        const icon2 = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 16, 32), wineGlassMat);
+        icon2.position.set(-0.4, 2.4, 0);
+        const icon3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32), champagneMat);
+        icon3.position.set(-3.4, -0.2, 0);
+        const icon4 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 6), wineGlassMat);
+        icon4.position.set(-0.6, -0.4, 0);
+        groupCh5.add(icon1, icon2, icon3, icon4);
+
+        // Funnel geometry (inverted cone)
+        const funnelGeo = new THREE.ConeGeometry(1.5, 2.2, 32, 1, true);
+        const funnelMat = wineGlassMat.clone();
+        funnelMat.transmission = 0.92;
+        const funnelMesh = new THREE.Mesh(funnelGeo, funnelMat);
+        funnelMesh.rotation.x = Math.PI;
+        funnelMesh.position.set(1.8, 0.2, 0);
+        groupCh5.add(funnelMesh);
+
+        // Particle stream descending into funnel
+        const particleCount = 120;
+        const particleGeo = new THREE.BufferGeometry();
+        const pPositions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          pPositions[i * 3] = 1.8 + (Math.random() - 0.5) * 1.8;
+          pPositions[i * 3 + 1] = 1.6 + Math.random() * 2.0;
+          pPositions[i * 3 + 2] = (Math.random() - 0.5) * 1.8;
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+        const particleMat = new THREE.PointsMaterial({
+          color: 0xc9a66b,
+          size: 0.08,
+          transparent: true,
+          opacity: 0.85
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        groupCh5.add(particles);
+
+        // GROUP 6: "Measured ROI Telemetry" - 3D glass bar chart & champagne trendline
+        const groupCh6 = new THREE.Group();
+        groupCh6.position.set(-1.0, 0, 0);
+        groupCh6.visible = false;
+        scene.add(groupCh6);
+
+        const bars = [];
+        const barHeights = [1.2, 2.1, 2.9, 3.8];
+        const barColors = [0xe6d9c3, 0xc9a66b, 0x9b2d45, 0x6d1a2e];
+
+        barHeights.forEach((h, idx) => {
+          const bGeo = new THREE.BoxGeometry(0.65, h, 0.65);
+          const bMat = new THREE.MeshPhysicalMaterial({
+            color: barColors[idx],
+            transmission: 0.8,
+            roughness: 0.18,
+            metalness: 0.1
+          });
+          const bar = new THREE.Mesh(bGeo, bMat);
+          bar.position.set((idx - 1.5) * 1.1, h / 2 - 1.5, 0);
+          bar.castShadow = true;
+          groupCh6.add(bar);
+          bars.push(bar);
+        });
+
+        // Rising champagne trendline connecting bar tops
+        const trendCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-1.65, 1.2 - 1.5 + 0.3, 0),
+          new THREE.Vector3(-0.55, 2.1 - 1.5 + 0.3, 0),
+          new THREE.Vector3(0.55, 2.9 - 1.5 + 0.3, 0),
+          new THREE.Vector3(1.65, 3.8 - 1.5 + 0.3, 0)
+        ]);
+        const trendGeo = new THREE.TubeGeometry(trendCurve, 32, 0.06, 16, false);
+        const trendMesh = new THREE.Mesh(trendGeo, champagneMat);
+        groupCh6.add(trendMesh);
+
+        // GROUP 7: "Calm, Ordered, Growing" - Harmonic architectural kinetic sculpture
+        const groupCh7 = new THREE.Group();
+        groupCh7.position.set(-0.8, 0.2, 0);
+        groupCh7.visible = false;
+        scene.add(groupCh7);
+
+        const ringOuter = new THREE.Mesh(
+          new THREE.TorusGeometry(2.4, 0.08, 16, 64),
+          wineGlassMat
+        );
+        const ringMid = new THREE.Mesh(
+          new THREE.TorusGeometry(1.7, 0.06, 16, 64),
+          champagneMat
+        );
+        const ringInner = new THREE.Mesh(
+          new THREE.TorusGeometry(1.0, 0.05, 16, 64),
+          wineGlassMat
+        );
+        const centralMonolith = new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.65, 2),
+          champagneMat
+        );
+        centralMonolith.castShadow = true;
+        groupCh7.add(ringOuter, ringMid, ringInner, centralMonolith);
+
+        const allGroups = [
+          groupCh1,
+          groupCh2,
+          groupCh3,
+          groupCh4,
+          groupCh5,
+          groupCh6,
+          groupCh7
+        ];
+
+        // ==========================================
+        // CAMERA WAYPOINTS ALONG THE 7 CHAPTERS
+        // ==========================================
+        const cameraWaypoints = [
+          { pos: new THREE.Vector3(0, 1.2, 7.5), lookAt: new THREE.Vector3(-1.0, 0.2, 0) },   // Ch 1
+          { pos: new THREE.Vector3(1.2, 1.4, 6.8), lookAt: new THREE.Vector3(-0.8, 0, 0) },    // Ch 2
+          { pos: new THREE.Vector3(-0.8, 1.8, 6.2), lookAt: new THREE.Vector3(-0.5, 0.2, 0) },  // Ch 3
+          { pos: new THREE.Vector3(0.5, 1.0, 6.6), lookAt: new THREE.Vector3(-0.3, 0, 0) },    // Ch 4
+          { pos: new THREE.Vector3(-1.2, 1.6, 6.4), lookAt: new THREE.Vector3(-0.2, 0.5, 0) },  // Ch 5
+          { pos: new THREE.Vector3(0.8, 1.5, 6.5), lookAt: new THREE.Vector3(-0.4, 0.5, 0) },   // Ch 6
+          { pos: new THREE.Vector3(0, 1.2, 7.2), lookAt: new THREE.Vector3(-0.4, 0.2, 0) }     // Ch 7
+        ];
+
+        // Smooth Pointer Parallax tracking
+        const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
+        window.addEventListener('mousemove', (e) => {
+          mouse.targetX = (e.clientX / window.innerWidth - 0.5) * 1.2;
+          mouse.targetY = (e.clientY / window.innerHeight - 0.5) * 0.8;
+        });
+
+        // Chapter HTML Card and Dot Selectors
+        const chapterCards = document.querySelectorAll('.chapter-card');
+        const railDots = document.querySelectorAll('.rail-dot-btn');
+
+        let currentActiveChapter = 0;
+
+        function setActiveChapter(newIdx) {
+          if (newIdx === currentActiveChapter) return;
+          currentActiveChapter = newIdx;
+
+          // Update cards
+          chapterCards.forEach((c, idx) => {
+            if (idx === newIdx) {
+              c.classList.add('active');
+            } else {
+              c.classList.remove('active');
+            }
+          });
+
+          // Update rail dots
+          railDots.forEach((d, idx) => {
+            if (idx === newIdx) {
+              d.classList.add('active');
+              d.setAttribute('aria-selected', 'true');
+            } else {
+              d.classList.remove('active');
+              d.setAttribute('aria-selected', 'false');
+            }
+          });
+        }
+
+        // Rail Dot click triggers smooth scroll
+        railDots.forEach((dot) => {
+          dot.addEventListener('click', () => {
+            const targetCh = parseInt(dot.dataset.targetChapter, 10);
+            const scrollTrack = document.querySelector('.scroll-track');
+            const totalHeight = scrollTrack.offsetHeight - window.innerHeight;
+            const targetScroll = (targetCh / 6) * totalHeight;
+            window.scrollTo({
+              top: targetScroll,
+              behavior: 'smooth'
+            });
+          });
+        });
+
+        // Keyboard Navigation (Up/Down arrows, numbers 1-7)
+        window.addEventListener('keydown', (e) => {
+          if (['ArrowDown', 'ArrowRight'].includes(e.key)) {
+            e.preventDefault();
+            const nextCh = Math.min(6, currentActiveChapter + 1);
+            jumpToChapter(nextCh);
+          } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) {
+            e.preventDefault();
+            const prevCh = Math.max(0, currentActiveChapter - 1);
+            jumpToChapter(prevCh);
+          } else if (['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
+            e.preventDefault();
+            const target = parseInt(e.key, 10) - 1;
+            jumpToChapter(target);
+          }
+        });
+
+        function jumpToChapter(chIdx) {
+          const scrollTrack = document.querySelector('.scroll-track');
+          const totalHeight = scrollTrack.offsetHeight - window.innerHeight;
+          const targetScroll = (chIdx / 6) * totalHeight;
+          window.scrollTo({
+            top: targetScroll,
+            behavior: 'smooth'
+          });
+        }
+
+        // GSAP ScrollTrigger Integration
+        gsap.registerPlugin(ScrollTrigger);
+
+        let scrollProgress = 0;
+        ScrollTrigger.create({
+          trigger: '.scroll-track',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          onUpdate: (self) => {
+            scrollProgress = self.progress; // 0.0 to 1.0
+          }
+        });
+
+        // Resize handler
+        window.addEventListener('resize', onWindowResize);
+        function onWindowResize() {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        }
+
+        // Pause rendering when tab is hidden to conserve power and battery
+        let isTabActive = true;
+        document.addEventListener('visibilitychange', () => {
+          isTabActive = !document.hidden;
+        });
+
+        // Main Animation Loop (Targeting silky 60fps)
+        const clock = new THREE.Clock();
+        const currentCamPos = new THREE.Vector3().copy(cameraWaypoints[0].pos);
+        const currentCamLookAt = new THREE.Vector3().copy(cameraWaypoints[0].lookAt);
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isTabActive) return;
+
+          const delta = clock.getDelta();
+          const elapsed = clock.getElapsedTime();
+
+          // Smooth mouse parallax lerp
+          mouse.x += (mouse.targetX - mouse.x) * 0.05;
+          mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+          // Compute continuous scroll interpolation across 7 chapters
+          // Progress spans 0 to 6 in chapter float space
+          const chapterFloat = scrollProgress * 6;
+          const lowerIdx = Math.min(5, Math.floor(chapterFloat));
+          const upperIdx = Math.min(6, lowerIdx + 1);
+          const segmentProgress = chapterFloat - lowerIdx;
+
+          // Which chapter is active for UI cards
+          const activeIndex = Math.min(6, Math.round(chapterFloat));
+          setActiveChapter(activeIndex);
+
+          // Interpolate camera position and target
+          const wp1 = cameraWaypoints[lowerIdx];
+          const wp2 = cameraWaypoints[upperIdx];
+
+          const targetCamPos = new THREE.Vector3().lerpVectors(wp1.pos, wp2.pos, segmentProgress);
+          const targetLookAt = new THREE.Vector3().lerpVectors(wp1.lookAt, wp2.lookAt, segmentProgress);
+
+          // Add subtle desktop parallax offset
+          targetCamPos.x += mouse.x * 0.45;
+          targetCamPos.y += -mouse.y * 0.3;
+
+          currentCamPos.lerp(targetCamPos, 0.08);
+          currentCamLookAt.lerp(targetLookAt, 0.08);
+
+          camera.position.copy(currentCamPos);
+          camera.lookAt(currentCamLookAt);
+
+          // Visibility blending & artifact animations per chapter
+          allGroups.forEach((grp, idx) => {
+            const dist = Math.abs(chapterFloat - idx);
+            if (dist < 1.0) {
+              grp.visible = true;
+              // Smooth scale & fade
+              const s = 1.0 - dist * 0.35;
+              grp.scale.set(s, s, s);
+            } else {
+              grp.visible = false;
+            }
+          });
+
+          // Chapter 1 Idle Animation (Scattered cards drifting)
+          if (groupCh1.visible) {
+            ch1Cards.forEach((card, i) => {
+              const speed = card.userData.driftSpeed;
+              card.position.y = card.userData.initPos.y + Math.sin(elapsed * speed + i) * 0.14;
+              card.rotation.x = card.userData.initRot.x + Math.sin(elapsed * 0.3 + i) * 0.05;
+              card.rotation.y = card.userData.initRot.y + Math.cos(elapsed * 0.2 + i) * 0.05;
+            });
+          }
+
+          // Chapter 2 Snap Graph Animation
+          if (groupCh2.visible) {
+            nodes.forEach((n, i) => {
+              n.rotation.z = elapsed * 0.4 + i * 0.2;
+            });
+          }
+
+          // Chapter 3 Wiring & Pulses Animation
+          if (groupCh3.visible) {
+            agentOrb.rotation.y = elapsed * 0.5;
+            innerCore.rotation.x = elapsed * 0.7;
+            innerCore.rotation.y = elapsed * 0.6;
+
+            pulses.forEach((pulse) => {
+              pulse.progress = (pulse.progress + delta * 0.7) % 1.0;
+              const curve = conduitCurves[pulse.curveIndex];
+              const pt = curve.getPointAt(pulse.progress);
+              pulse.mesh.position.copy(pt);
+            });
+          }
+
+          // Chapter 4 Always-on Agents Animation
+          if (groupCh4.visible) {
+            qualRing.rotation.x = elapsed * 1.1;
+            qualRing.rotation.y = elapsed * 0.8;
+            chatBubble.position.y = 0.4 + Math.sin(elapsed * 1.5) * 0.08;
+            calTile.rotation.y = Math.sin(elapsed * 0.8) * 0.1;
+          }
+
+          // Chapter 5 Marketing Flywheel Animation
+          if (groupCh5.visible) {
+            contentOrb.rotation.x = elapsed * 0.5;
+            contentOrb.rotation.y = elapsed * 0.7;
+            icon1.rotation.y = elapsed * 1.2;
+            icon2.rotation.x = elapsed * 1.0;
+            icon3.rotation.z = elapsed * 0.8;
+            icon4.rotation.y = elapsed * 0.6;
+
+            // Stream particles downward
+            const positions = particleGeo.attributes.position.array;
+            for (let i = 0; i < particleCount; i++) {
+              positions[i * 3 + 1] -= delta * 1.8;
+              if (positions[i * 3 + 1] < -0.8) {
+                positions[i * 3 + 1] = 2.8;
+                positions[i * 3] = 1.8 + (Math.random() - 0.5) * 1.6;
+              }
+            }
+            particleGeo.attributes.position.needsUpdate = true;
+          }
+
+          // Chapter 6 Telemetry Bar Chart Animation
+          if (groupCh6.visible) {
+            bars.forEach((bar, i) => {
+              const baseH = barHeights[i];
+              const dynamicH = baseH + Math.sin(elapsed * 1.6 + i) * 0.12;
+              bar.scale.y = dynamicH / baseH;
+            });
+          }
+
+          // Chapter 7 Calm Kinetic Harmonic Sculpture Animation
+          if (groupCh7.visible) {
+            ringOuter.rotation.x = elapsed * 0.25;
+            ringOuter.rotation.y = elapsed * 0.15;
+            ringMid.rotation.y = -elapsed * 0.35;
+            ringMid.rotation.z = elapsed * 0.2;
+            ringInner.rotation.x = elapsed * 0.45;
+            ringInner.rotation.z = -elapsed * 0.3;
+            centralMonolith.rotation.y = elapsed * 0.6;
+          }
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+    </script>
+  </body>
+</html>

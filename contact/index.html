@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Let's Talk | DUOLISM</title>
+    <meta
+      name="description"
+      content="Contact Duolism. Tell us what slows your business down. We reply within 24 hours with custom AI automation and digital marketing architecture notes."
+    />
+    <meta property="og:title" content="Contact — Let's Talk | DUOLISM" />
+    <meta
+      property="og:description"
+      content="Tell us what slows your business down. We reply within 24 hours."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://duolism.com/contact" />
+    <link rel="canonical" href="https://duolism.com/contact" />
+    <link rel="icon" type="image/png" href="/duolism-logo.png" />
+
+    <!-- Google Fonts & Font Definitions -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --bg-rgb: 250, 247, 242;
+        --ink: #041412;
+        --ink-rgb: 4, 20, 18;
+        --bordo: #831521;
+        --bordo-rgb: 131, 21, 33;
+        --wine-deep: #3e0b19;
+        --wine-deep-rgb: 62, 11, 25;
+        --dim: rgba(var(--ink-rgb), 0.88);
+        --line: rgba(var(--ink-rgb), 0.18);
+        --line-solid: #e2dbce;
+        --accent: #831521;
+        --champagne: #c9a66b;
+        --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        --sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        top: -60px;
+        left: 20px;
+        background: var(--bordo);
+        color: #ffffff;
+        padding: 10px 18px;
+        font-family: var(--mono);
+        font-size: 12px;
+        text-decoration: none;
+        z-index: 9999;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 20px;
+        outline: 2px solid var(--bordo);
+      }
+
+      /* Top Announcement Bar */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 34px;
+        background: var(--ink);
+        color: var(--bg);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        z-index: 1000;
+      }
+      .topbar-link {
+        color: var(--bg);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .topbar-link strong {
+        color: #f7a0aa;
+      }
+      .topbar-link:hover {
+        color: #ffffff;
+      }
+      .topbar-close {
+        background: transparent;
+        border: none;
+        color: var(--bg);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      /* Navigation Bar */
+      .nav {
+        position: fixed;
+        top: 34px;
+        left: 0;
+        right: 0;
+        height: 58px;
+        z-index: 990;
+        display: grid;
+        grid-template-columns: 17% 1fr auto;
+        align-items: stretch;
+        background: rgba(var(--bg-rgb), 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        transition: top 0.3s ease;
+      }
+      body.topbar-closed .nav {
+        top: 0;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px;
+        text-decoration: none;
+      }
+      .nav-logo-img {
+        height: 28px;
+        width: auto;
+        display: block;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.5vw, 36px);
+        padding: 0 24px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .nav-item {
+        display: inline-flex;
+        align-items: center;
+        height: 100%;
+      }
+      .nav-link {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 8px 6px;
+        position: relative;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+      .nav-link:hover {
+        color: var(--bordo);
+      }
+      .nav-link.active {
+        color: var(--bordo);
+        border-bottom: 2px solid var(--bordo);
+      }
+      .nav-link:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+
+      .nav-cta-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        border-left: 1px solid var(--line);
+      }
+      .rail-menu-btn-top {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .rail-menu-btn-top:hover {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .rail-menu-btn-top:focus-visible {
+        outline: 2px solid var(--bordo);
+      }
+
+      /* Corner Brackets Utility */
+      .brackets {
+        position: relative;
+      }
+      .brackets .brk {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border: 1.5px solid currentColor;
+        pointer-events: none;
+        transition: border-color 0.3s ease, transform 0.3s ease;
+      }
+      .brackets .brk-tl {
+        top: -1px;
+        left: -1px;
+        border-right: none;
+        border-bottom: none;
+      }
+      .brackets .brk-tr {
+        top: -1px;
+        right: -1px;
+        border-left: none;
+        border-bottom: none;
+      }
+      .brackets .brk-bl {
+        bottom: -1px;
+        left: -1px;
+        border-right: none;
+        border-top: none;
+      }
+      .brackets .brk-br {
+        bottom: -1px;
+        right: -1px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* Main Page Wrapper */
+      .contact-page-wrapper {
+        max-width: 1240px;
+        margin: 120px auto 80px;
+        padding: 0 24px;
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Split Layout Container inside Site's Hairline Border */
+      .split-card-container {
+        display: grid;
+        grid-template-columns: 1.15fr 0.95fr;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        box-shadow: 0 20px 50px rgba(var(--ink-rgb), 0.05);
+        overflow: hidden;
+      }
+
+      /* ================= LEFT COLUMN: Off-White Form ================= */
+      .contact-form-col {
+        padding: 56px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--bg);
+      }
+
+      .contact-header {
+        margin-bottom: 36px;
+      }
+      .mono-pill-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--bordo);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .mono-pill-label::before {
+        content: '■';
+        font-size: 8px;
+        color: var(--bordo);
+      }
+      .contact-title {
+        font-family: var(--sans);
+        font-size: clamp(36px, 4.2vw, 56px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        margin: 0 0 12px 0;
+      }
+      .contact-subtitle {
+        font-size: 15.5px;
+        line-height: 1.5;
+        color: var(--dim);
+        margin: 0;
+        max-width: 480px;
+      }
+
+      /* Minimal Luxury Form */
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      /* Floating Label & Underline Input */
+      .field-group {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .underline-input,
+      .underline-textarea {
+        width: 100%;
+        background: transparent;
+        border: none;
+        border-bottom: 1.5px solid rgba(var(--ink-rgb), 0.25);
+        padding: 10px 0 8px;
+        font-family: var(--sans);
+        font-size: 15.5px;
+        color: var(--ink);
+        border-radius: 0;
+        outline: none;
+        transition: border-color 0.4s ease;
+      }
+      .underline-textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .underline-input:focus,
+      .underline-textarea:focus {
+        border-bottom-color: var(--bordo);
+      }
+
+      .floating-label {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        font-size: 14px;
+        color: rgba(var(--ink-rgb), 0.55);
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .underline-input:focus ~ .floating-label,
+      .underline-input:not(:placeholder-shown) ~ .floating-label,
+      .underline-textarea:focus ~ .floating-label,
+      .underline-textarea:not(:placeholder-shown) ~ .floating-label {
+        top: -12px;
+        font-size: 11px;
+        font-family: var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--bordo);
+        font-weight: 700;
+      }
+
+      /* Service Pill Chips */
+      .service-picker {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .picker-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(var(--ink-rgb), 0.7);
+      }
+      .pills-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .service-pill {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        padding: 8px 16px;
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        border-radius: 20px;
+        transition: all 0.25s ease;
+      }
+      .service-pill:hover {
+        border-color: var(--bordo);
+        color: var(--bordo);
+      }
+      .service-pill.active {
+        background: var(--bordo);
+        border-color: var(--bordo);
+        color: #ffffff;
+      }
+      .service-pill:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+
+      /* Wine-Red Submit Button with Offset Hairline & Animated Corner Brackets */
+      .submit-wrap {
+        margin-top: 8px;
+        display: inline-block;
+      }
+      .luxury-submit-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        height: 48px;
+        padding: 0 32px;
+        background: var(--bordo);
+        color: #ffffff;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        cursor: pointer;
+        transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      .luxury-submit-btn .brk {
+        border-color: #ffffff;
+        width: 6px;
+        height: 6px;
+        transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease;
+      }
+      .luxury-submit-btn:hover {
+        background: #9b2d45;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(131, 21, 33, 0.35);
+      }
+      .luxury-submit-btn:hover .brk-tl {
+        transform: translate(-3px, -3px);
+      }
+      .luxury-submit-btn:hover .brk-tr {
+        transform: translate(3px, -3px);
+      }
+      .luxury-submit-btn:hover .brk-bl {
+        transform: translate(-3px, 3px);
+      }
+      .luxury-submit-btn:hover .brk-br {
+        transform: translate(3px, 3px);
+      }
+      .luxury-submit-btn:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 4px;
+      }
+
+      /* Aria-live feedback banner */
+      .form-alert {
+        margin-top: 14px;
+        padding: 12px 16px;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        display: none;
+        border: 1px solid var(--line);
+      }
+      .form-alert.success {
+        display: block;
+        background: rgba(131, 21, 33, 0.08);
+        border-color: var(--bordo);
+        color: var(--bordo);
+      }
+      .form-alert.error {
+        display: block;
+        background: rgba(190, 40, 40, 0.08);
+        border-color: #c93b3b;
+        color: #8c1e1e;
+      }
+
+      /* ================= RIGHT COLUMN: Deep Wine Panel ================= */
+      .contact-wine-col {
+        position: relative;
+        background: var(--wine-deep);
+        color: #faf7f2;
+        padding: 56px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: 1px solid rgba(250, 247, 242, 0.15);
+        overflow: hidden;
+      }
+
+      /* Subtle Film-grain overlay (3-4%) */
+      .wine-col-grain {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.038;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        z-index: 1;
+      }
+
+      /* Soft light spot that follows cursor on desktop */
+      .wine-spotlight {
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(155, 45, 69, 0.35) 0%, rgba(201, 166, 107, 0.12) 40%, transparent 70%);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        top: 50%;
+        left: 50%;
+        filter: blur(40px);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        z-index: 2;
+      }
+      .contact-wine-col:hover .wine-spotlight {
+        opacity: 1;
+      }
+
+      .wine-col-content {
+        position: relative;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+      }
+
+      .contact-rows-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .contact-row-item {
+        border-bottom: 1px solid rgba(250, 247, 242, 0.15);
+        padding: 22px 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        transition: border-color 0.3s ease;
+      }
+      .contact-row-item:first-child {
+        padding-top: 0;
+      }
+      .contact-row-item:hover {
+        border-bottom-color: rgba(201, 166, 107, 0.5);
+      }
+
+      .row-left {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .row-mono-label {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--champagne);
+      }
+      .row-val-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        font-family: var(--sans);
+        transition: color 0.25s ease;
+      }
+      .row-val-text:hover {
+        color: #f7a0aa;
+      }
+      .row-sub-action {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: rgba(250, 247, 242, 0.6);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .row-sub-action:hover {
+        color: #ffffff;
+      }
+
+      .row-slide-arrow {
+        font-family: var(--mono);
+        font-size: 16px;
+        color: var(--champagne);
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+      .contact-row-item:hover .row-slide-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      /* Copy feedback badge */
+      .copied-badge {
+        display: none;
+        font-family: var(--mono);
+        font-size: 10px;
+        background: var(--bordo);
+        color: #ffffff;
+        padding: 2px 8px;
+        border: 1px solid var(--champagne);
+        margin-left: 6px;
+      }
+      .copied-badge.active {
+        display: inline-block;
+      }
+
+      /* Social hairline circle icons */
+      .social-icons-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .hairline-social-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid rgba(250, 247, 242, 0.3);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        text-decoration: none;
+        transition: all 0.25s ease;
+      }
+      .hairline-social-icon:hover {
+        border-color: var(--champagne);
+        background: rgba(201, 166, 107, 0.15);
+        transform: translateY(-2px);
+      }
+      .hairline-social-icon svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+      }
+      .hairline-social-icon:focus-visible {
+        outline: 2px solid var(--champagne);
+        outline-offset: 2px;
+      }
+
+      /* Live Clock & Online Status */
+      .hours-clock-wrap {
+        margin-top: 24px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(250, 247, 242, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .status-pulse-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2dd4bf; /* Teal/green pulse */
+        box-shadow: 0 0 10px #2dd4bf;
+        animation: statusPulse 2s infinite ease-in-out;
+      }
+      .status-pulse-dot.offline {
+        background: #fbbf24; /* Amber */
+        box-shadow: 0 0 8px #fbbf24;
+      }
+      @keyframes statusPulse {
+        0%, 100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.4;
+          transform: scale(1.2);
+        }
+      }
+      .live-clock-time {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: rgba(250, 247, 242, 0.85);
+      }
+
+      /* Global Footer */
+      footer {
+        position: relative;
+        z-index: 10;
+        min-height: 52px;
+        background: var(--ink);
+        color: #ffffff;
+        border-top: 1px solid rgba(var(--ink-rgb), 0.2);
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 16px 24px;
+      }
+      .footer-inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .footer-link {
+        color: #ffffff;
+        text-decoration: none;
+        opacity: 0.85;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: opacity 0.2s ease, color 0.2s ease;
+      }
+      .footer-link:hover {
+        opacity: 1;
+        color: #f7a0aa;
+      }
+      .footer-link:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+
+      /* MENU Modal Sheet */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 20, 18, 0.65);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal-card {
+        background: #ffffff;
+        border: 1.5px solid var(--ink);
+        width: min(440px, 100%);
+        box-shadow: 0 24px 60px rgba(4, 20, 18, 0.25);
+        position: relative;
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .modal-close {
+        background: transparent;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .term-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .term-chip:hover {
+        border-color: var(--bordo);
+        color: var(--bordo);
+        background: #ffffff;
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 900px) {
+        .split-card-container {
+          grid-template-columns: 1fr;
+        }
+        .contact-form-col {
+          padding: 40px 24px;
+        }
+        .contact-wine-col {
+          border-left: none;
+          border-top: 1px solid rgba(250, 247, 242, 0.15);
+          padding: 40px 24px;
+        }
+        .contact-page-wrapper {
+          margin-top: 100px;
+          padding: 0 16px;
+        }
+        .nav {
+          grid-template-columns: auto 1fr auto;
+        }
+        .nav-menu {
+          padding: 0 12px;
+          gap: 16px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav-menu {
+          font-size: 11px;
+          gap: 10px;
+        }
+        .contact-title {
+          font-size: 32px;
+        }
+      }
+
+      /* Respect Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .wine-spotlight,
+        .luxury-submit-btn,
+        .luxury-submit-btn .brk,
+        .row-slide-arrow {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+    <aside class="topbar" id="topbar" aria-label="Announcement">
+      <a href="/provide" class="topbar-link">
+        <span><strong>New:</strong> Twenty Systems. One Calm Operation — Explore All Capabilities ↗</span>
+      </a>
+      <button type="button" class="topbar-close" id="topbarClose" aria-label="Dismiss announcement">×</button>
+    </aside>
+
+    <!-- Navigation Header -->
+    <header class="nav" id="nav" role="banner">
+      <a href="/" class="nav-logo" aria-label="duolism Home">
+        <img src="/duolism-logo.png" alt="duolism" class="nav-logo-img" />
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="/provide" class="nav-link">What We Provide</a>
+        </div>
+        <div class="nav-item">
+          <a href="/contact" class="nav-link active" aria-current="page">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-cta-cell">
+        <button type="button" class="rail-menu-btn-top" id="topMenuBtn">≡ MENU</button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="mainContent" class="contact-page-wrapper">
+      <div class="split-card-container brackets">
+        <span class="brk brk-tl" aria-hidden="true"></span>
+        <span class="brk brk-tr" aria-hidden="true"></span>
+        <span class="brk brk-bl" aria-hidden="true"></span>
+        <span class="brk brk-br" aria-hidden="true"></span>
+
+        <!-- ================= LEFT COLUMN: Minimal Off-White Form ================= -->
+        <section class="contact-form-col">
+          <div class="contact-header">
+            <div class="mono-pill-label">CONTACT</div>
+            <h1 class="contact-title">Let's talk.</h1>
+            <p class="contact-subtitle">
+              Tell us what slows your business down. We reply within 24 hours.
+            </p>
+          </div>
+
+          <form id="contactForm" class="contact-form" novalidate>
+            <!-- SPAM HONEYPOT (Hidden from humans) -->
+            <div style="display:none;" aria-hidden="true">
+              <label for="_hp_trap">Leave this blank</label>
+              <input type="text" id="_hp_trap" name="_hp_trap" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- NAME -->
+            <div class="field-group">
+              <input
+                type="text"
+                id="contactName"
+                name="name"
+                class="underline-input"
+                placeholder=" "
+                required
+              />
+              <label for="contactName" class="floating-label">Your Name *</label>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="field-group">
+              <input
+                type="email"
+                id="contactEmail"
+                name="email"
+                class="underline-input"
+                placeholder=" "
+                required
+              />
+              <label for="contactEmail" class="floating-label">Work Email *</label>
+            </div>
+
+            <!-- SERVICE PILLS -->
+            <div class="service-picker">
+              <span class="picker-label">Service Area</span>
+              <div class="pills-row" role="group" aria-label="Select service">
+                <button
+                  type="button"
+                  class="service-pill active"
+                  data-val="AI Automation"
+                  aria-pressed="true"
+                >
+                  AI Automation
+                </button>
+                <button
+                  type="button"
+                  class="service-pill"
+                  data-val="Digital Marketing"
+                  aria-pressed="false"
+                >
+                  Digital Marketing
+                </button>
+                <button
+                  type="button"
+                  class="service-pill"
+                  data-val="Both"
+                  aria-pressed="false"
+                >
+                  Both
+                </button>
+              </div>
+              <input type="hidden" id="selectedService" name="service" value="AI Automation" />
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="field-group">
+              <textarea
+                id="contactMessage"
+                name="message"
+                class="underline-textarea"
+                placeholder=" "
+                rows="3"
+                required
+              ></textarea>
+              <label for="contactMessage" class="floating-label">Tell us what slows your business down *</label>
+            </div>
+
+            <!-- SUBMIT BUTTON WITH OFFSET BRACKETS -->
+            <div class="submit-wrap">
+              <button type="submit" id="submitBtn" class="luxury-submit-btn brackets">
+                <span class="brk brk-tl" aria-hidden="true"></span>
+                <span class="brk brk-tr" aria-hidden="true"></span>
+                <span class="brk brk-bl" aria-hidden="true"></span>
+                <span class="brk brk-br" aria-hidden="true"></span>
+                <span>Send Message</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <!-- ARIA-LIVE STATUS -->
+            <div id="formAlert" class="form-alert" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- ================= RIGHT COLUMN: Deep Wine Panel ================= -->
+        <section class="contact-wine-col" id="wineCol">
+          <!-- Film grain & interactive soft spotlight -->
+          <div class="wine-col-grain" aria-hidden="true"></div>
+          <div class="wine-spotlight" id="wineSpotlight" aria-hidden="true"></div>
+
+          <div class="wine-col-content">
+            <div class="contact-rows-list">
+              <!-- EMAIL ROW -->
+              <div class="contact-row-item" id="rowEmail">
+                <div class="row-left">
+                  <span class="row-mono-label">EMAIL</span>
+                  <div>
+                    <button type="button" class="row-val-text" id="copyEmailBtn" title="Click to copy email">
+                      <span>duolism02@gmail.com</span>
+                      <span class="copied-badge" id="copiedBadge">COPIED</span>
+                    </button>
+                  </div>
+                  <a href="mailto:duolism02@gmail.com" class="row-sub-action">Open mailto ↗</a>
+                </div>
+                <span class="row-slide-arrow" aria-hidden="true">→</span>
+              </div>
+
+              <!-- WHATSAPP ROW -->
+              <div class="contact-row-item" id="rowWhatsapp">
+                <div class="row-left">
+                  <span class="row-mono-label">WHATSAPP</span>
+                  <a href="https://wa.me/919080914927" target="_blank" rel="noopener" class="row-val-text">
+                    +91 90809 14927
+                  </a>
+                  <span class="row-sub-action">Direct line for active partners</span>
+                </div>
+                <span class="row-slide-arrow" aria-hidden="true">→</span>
+              </div>
+
+              <!-- BOOK A CALL ROW -->
+              <div class="contact-row-item" id="rowCalendar">
+                <div class="row-left">
+                  <span class="row-mono-label">BOOK A CALL</span>
+                  <a href="https://calendar.google.com" target="_blank" rel="noopener" class="row-val-text">
+                    Free 30-minute automation audit
+                  </a>
+                  <span class="row-sub-action">Select a slot on our live calendar</span>
+                </div>
+                <span class="row-slide-arrow" aria-hidden="true">→</span>
+              </div>
+
+              <!-- SOCIAL ROW -->
+              <div class="contact-row-item" id="rowSocial">
+                <div class="row-left">
+                  <span class="row-mono-label">SOCIAL</span>
+                  <div class="social-icons-wrap">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="hairline-social-icon" aria-label="LinkedIn">
+                      <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.3a1.65 1.65 0 0 0-1.66 1.66 1.66 1.66 0 0 0 1.66 1.66 1.66 1.66 0 0 0 1.66-1.66c0-.92-.74-1.66-1.66-1.66Z"/></svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" class="hairline-social-icon" aria-label="Instagram">
+                      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069M12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <a href="https://x.com" target="_blank" rel="noopener" class="hairline-social-icon" aria-label="X (formerly Twitter)">
+                      <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HOURS & LIVE LOCAL CLOCK -->
+            <div class="hours-clock-wrap" id="rowHours">
+              <span class="row-mono-label">HOURS</span>
+              <div class="status-pill">
+                <span class="status-pulse-dot" id="statusPulseDot"></span>
+                <span id="statusLabel">Online now</span>
+              </div>
+              <div class="live-clock-time">
+                <span>Mon – Fri · 09:00 — 18:00 EST</span>
+                <span style="opacity:0.6;margin:0 6px;">·</span>
+                <span id="liveClockDisplay">09:00:00 EST</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Global Footer -->
+    <footer role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/duolism-logo-white.png" alt="duolism" style="height:18px;width:auto;opacity:0.92;" />
+          <span>· 2026</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="/provide" class="footer-link">What We Provide</a>
+          <a href="/contact" class="footer-link">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- MENU Modal Sheet -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card brackets">
+        <span class="brk brk-tl" aria-hidden="true"></span>
+        <span class="brk brk-tr" aria-hidden="true"></span>
+        <span class="brk brk-bl" aria-hidden="true"></span>
+        <span class="brk brk-br" aria-hidden="true"></span>
+
+        <div class="modal-head">
+          <span id="modalTitle">NAVIGATION</span>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:grid;gap:10px;">
+            <a href="/provide" class="term-chip"><span>01 · WHAT WE PROVIDE</span> <span>→</span></a>
+            <a href="/contact" class="term-chip"><span>02 · CONTACT</span> <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client Script: Form Handling, Cursor Spotlight, Live Clock & Placeholder Check -->
+    <script>
+      // 1. CONFIGURATION (Hide any row left as a placeholder or empty)
+      const CONTACT_CONFIG = {
+        email: 'duolism02@gmail.com',
+        whatsapp: '+91 90809 14927',
+        calendarLink: 'https://calendar.google.com',
+        social: {
+          linkedin: 'https://linkedin.com',
+          instagram: 'https://instagram.com',
+          x: 'https://x.com'
+        },
+        hours: {
+          startHour: 9, // 09:00
+          endHour: 18,  // 18:00
+          tzOffset: -5  // EST (UTC-5)
+        }
+      };
+
+      // Helper to check if value is placeholder
+      function isPlaceholder(val) {
+        if (!val || typeof val !== 'string') return true;
+        const trimmed = val.trim();
+        return trimmed === '' || /^\[.*\]$/.test(trimmed);
+      }
+
+      // Check and hide placeholder rows
+      if (isPlaceholder(CONTACT_CONFIG.email)) {
+        document.getElementById('rowEmail').style.display = 'none';
+      }
+      if (isPlaceholder(CONTACT_CONFIG.whatsapp)) {
+        document.getElementById('rowWhatsapp').style.display = 'none';
+      }
+      if (isPlaceholder(CONTACT_CONFIG.calendarLink)) {
+        document.getElementById('rowCalendar').style.display = 'none';
+      }
+
+      // 2. Click-to-copy Email
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const copiedBadge = document.getElementById('copiedBadge');
+      if (copyBtn && copiedBadge) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard.writeText(CONTACT_CONFIG.email).then(() => {
+            copiedBadge.classList.add('active');
+            setTimeout(() => copiedBadge.classList.remove('active'), 2000);
+          });
+        });
+      }
+
+      // 3. Service Pill Selector
+      const pills = document.querySelectorAll('.service-pill');
+      const serviceInput = document.getElementById('selectedService');
+      pills.forEach((p) => {
+        p.addEventListener('click', () => {
+          pills.forEach((item) => {
+            item.classList.remove('active');
+            item.setAttribute('aria-pressed', 'false');
+          });
+          p.classList.add('active');
+          p.setAttribute('aria-pressed', 'true');
+          serviceInput.value = p.dataset.val;
+        });
+      });
+
+      // 4. Form Submission with Honeypot & Validation
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('formAlert');
+      const submitBtn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Spam honeypot check
+        const trap = document.getElementById('_hp_trap').value;
+        if (trap) {
+          console.warn('Spam trap detected');
+          return;
+        }
+
+        const name = document.getElementById('contactName').value.trim();
+        const email = document.getElementById('contactEmail').value.trim();
+        const msg = document.getElementById('contactMessage').value.trim();
+
+        if (!name || !email || !msg) {
+          alertBox.className = 'form-alert error';
+          alertBox.textContent = 'Please fill out all required fields.';
+          return;
+        }
+
+        // Keep existing client submission behavior
+        alertBox.className = 'form-alert success';
+        alertBox.innerHTML = `<strong>Request logged.</strong> System confirmation dispatched within 24 hours to ${email}.`;
+
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.6';
+        submitBtn.querySelector('span').textContent = 'Message Dispatched ✓';
+      });
+
+      // 5. Desktop Cursor Spotlight inside Wine Panel
+      const wineCol = document.getElementById('wineCol');
+      const spotlight = document.getElementById('wineSpotlight');
+      if (wineCol && spotlight && window.matchMedia('(min-width: 901px)').matches) {
+        wineCol.addEventListener('mousemove', (e) => {
+          const rect = wineCol.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          spotlight.style.left = x + 'px';
+          spotlight.style.top = y + 'px';
+        });
+      }
+
+      // 6. Live Local Clock & Online Status (EST / UTC-5)
+      function updateLiveStatus() {
+        const now = new Date();
+        // Convert to EST (UTC - 5)
+        const utc = now.getTime() + now.getTimezoneOffset() * 60000;
+        const estTime = new Date(utc + 3600000 * CONTACT_CONFIG.hours.tzOffset);
+
+        const hours = estTime.getHours();
+        const day = estTime.getDay(); // 0 is Sunday, 6 is Saturday
+
+        const isWeekday = day >= 1 && day <= 5;
+        const isOpen = isWeekday && hours >= CONTACT_CONFIG.hours.startHour && hours < CONTACT_CONFIG.hours.endHour;
+
+        const pulseDot = document.getElementById('statusPulseDot');
+        const statusLabel = document.getElementById('statusLabel');
+        const clockDisplay = document.getElementById('liveClockDisplay');
+
+        if (pulseDot && statusLabel) {
+          if (isOpen) {
+            pulseDot.className = 'status-pulse-dot';
+            statusLabel.textContent = 'Online now';
+          } else {
+            pulseDot.className = 'status-pulse-dot offline';
+            statusLabel.textContent = 'Back soon (09:00 EST)';
+          }
+        }
+
+        if (clockDisplay) {
+          const hh = String(hours).padStart(2, '0');
+          const mm = String(estTime.getMinutes()).padStart(2, '0');
+          const ss = String(estTime.getSeconds()).padStart(2, '0');
+          clockDisplay.textContent = `${hh}:${mm}:${ss} EST`;
+        }
+      }
+      setInterval(updateLiveStatus, 1000);
+      updateLiveStatus();
+
+      // 7. Navigation Modal
+      const modal = document.getElementById('modalBackdrop');
+      const modalClose = document.getElementById('modalClose');
+      const topMenuBtn = document.getElementById('topMenuBtn');
+
+      function openMenu() {
+        modal.classList.add('open');
+      }
+      function closeMenu() {
+        modal.classList.remove('open');
+      }
+
+      topMenuBtn?.addEventListener('click', openMenu);
+      modalClose?.addEventListener('click', closeMenu);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeMenu();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      document.getElementById('topbarClose')?.addEventListener('click', () => {
+        document.body.classList.add('topbar-closed');
+      });
+    </script>
+  </body>
+</html>

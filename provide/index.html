@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What We Provide — Twenty Systems. One Calm Operation. | DUOLISM</title>
+    <meta
+      name="description"
+      content="Explore Duolism's 20 core AI automation and digital marketing systems across Leads & Sales, Customer Operations, Workflow Extraction, and Growth Marketing."
+    />
+    <meta property="og:title" content="What We Provide — Twenty Systems. One Calm Operation. | DUOLISM" />
+    <meta
+      property="og:description"
+      content="AI automation and digital marketing, built around how your business actually works."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://duolism.com/provide" />
+    <link rel="canonical" href="https://duolism.com/provide" />
+    <link rel="icon" type="image/png" href="/duolism-logo.png" />
+
+    <!-- Google Fonts & Font Definitions -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Three.js Importmap for background low-poly diamonds -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #faf7f2;
+        --bg-rgb: 250, 247, 242;
+        --ink: #041412;
+        --ink-rgb: 4, 20, 18;
+        --bordo: #831521;
+        --bordo-rgb: 131, 21, 33;
+        --dim: rgba(var(--ink-rgb), 0.88);
+        --line: rgba(var(--ink-rgb), 0.18);
+        --line-solid: #e2dbce;
+        --accent: #831521;
+        --champagne: #c9a66b;
+        --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+        --sans: 'Schibsted Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Fixed 1px vertical guides */
+      .guides {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 17% 1fr 17%;
+      }
+      .guide {
+        border-right: 1px solid var(--line);
+        height: 100%;
+      }
+      .guide.g-left {
+        border-left: 1px solid var(--line);
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        top: -60px;
+        left: 20px;
+        background: var(--bordo);
+        color: #ffffff;
+        padding: 10px 18px;
+        font-family: var(--mono);
+        font-size: 12px;
+        text-decoration: none;
+        z-index: 9999;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 20px;
+        outline: 2px solid var(--bordo);
+      }
+
+      /* Background Canvas for Drifting Low-Poly Diamonds */
+      .bg-canvas-wrap {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.65;
+      }
+      #bgCanvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* Top Announcement Bar */
+      .topbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 34px;
+        background: var(--ink);
+        color: var(--bg);
+        border-bottom: 1px solid rgba(var(--ink-rgb), 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        z-index: 1000;
+      }
+      .topbar-link {
+        color: var(--bg);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .topbar-link strong {
+        color: #f7a0aa;
+      }
+      .topbar-link:hover {
+        color: #ffffff;
+      }
+      .topbar-close {
+        background: transparent;
+        border: none;
+        color: var(--bg);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      /* Navigation Bar */
+      .nav {
+        position: fixed;
+        top: 34px;
+        left: 0;
+        right: 0;
+        height: 58px;
+        z-index: 990;
+        display: grid;
+        grid-template-columns: 17% 1fr auto;
+        align-items: stretch;
+        background: rgba(var(--bg-rgb), 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        transition: top 0.3s ease;
+      }
+      body.topbar-closed .nav {
+        top: 0;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 18px;
+        text-decoration: none;
+      }
+      .nav-logo-img {
+        height: 28px;
+        width: auto;
+        display: block;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 2.5vw, 36px);
+        padding: 0 24px;
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .nav-item {
+        display: inline-flex;
+        align-items: center;
+        height: 100%;
+      }
+      .nav-link {
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink);
+        text-decoration: none;
+        padding: 8px 6px;
+        position: relative;
+        transition: color 0.2s ease, opacity 0.2s ease;
+      }
+      .nav-link:hover {
+        color: var(--bordo);
+      }
+      .nav-link.active {
+        color: var(--bordo);
+        border-bottom: 2px solid var(--bordo);
+      }
+      .nav-link:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+
+      .nav-cta-cell {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 18px;
+        border-left: 1px solid var(--line);
+      }
+      .rail-menu-btn-top {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .rail-menu-btn-top:hover {
+        background: var(--ink);
+        color: #ffffff;
+      }
+      .rail-menu-btn-top:focus-visible {
+        outline: 2px solid var(--bordo);
+      }
+
+      /* Corner Brackets Utility */
+      .brackets {
+        position: relative;
+      }
+      .brackets .brk {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border: 1.5px solid var(--ink);
+        pointer-events: none;
+        transition: border-color 0.25s ease, transform 0.25s ease;
+      }
+      .brackets .brk-tl {
+        top: -1px;
+        left: -1px;
+        border-right: none;
+        border-bottom: none;
+      }
+      .brackets .brk-tr {
+        top: -1px;
+        right: -1px;
+        border-left: none;
+        border-bottom: none;
+      }
+      .brackets .brk-bl {
+        bottom: -1px;
+        left: -1px;
+        border-right: none;
+        border-top: none;
+      }
+      .brackets .brk-br {
+        bottom: -1px;
+        right: -1px;
+        border-left: none;
+        border-top: none;
+      }
+
+      /* Main Page Content Container */
+      .provide-container {
+        position: relative;
+        z-index: 10;
+        max-width: 1240px;
+        margin: 130px auto 80px;
+        padding: 0 28px;
+      }
+
+      /* Header Section */
+      .provide-header {
+        margin-bottom: 48px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 40px;
+      }
+      .mono-pill-label {
+        font-family: var(--mono);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--bordo);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .mono-pill-label::before {
+        content: '■';
+        font-size: 8px;
+        color: var(--bordo);
+      }
+      .provide-title {
+        font-family: var(--sans);
+        font-size: clamp(38px, 5.2vw, 68px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+        margin: 0 0 16px 0;
+      }
+      .provide-subtitle {
+        font-size: clamp(16px, 1.8vw, 20px);
+        line-height: 1.5;
+        color: var(--dim);
+        max-width: 760px;
+        margin: 0;
+        font-weight: 400;
+      }
+
+      /* Filter Tabs */
+      .filter-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+        padding-bottom: 16px;
+      }
+      .filter-tab {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 8px 18px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+        border-radius: 1px;
+      }
+      .filter-tab:hover {
+        border-color: var(--bordo);
+        color: var(--bordo);
+      }
+      .filter-tab.active {
+        background: var(--bordo);
+        border-color: var(--bordo);
+        color: #ffffff;
+      }
+      .filter-tab:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+      .tab-count {
+        opacity: 0.75;
+        font-size: 11px;
+      }
+
+      /* 2-Column Grid of Systems */
+      .systems-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-bottom: 80px;
+      }
+
+      /* System Card with Corner Brackets & Hover Actions */
+      .system-card {
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid var(--line);
+        padding: 32px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 180px;
+        cursor: default;
+        position: relative;
+        transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .system-card:hover {
+        border-color: var(--bordo);
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(var(--ink-rgb), 0.06);
+      }
+      .system-card:hover .brackets .brk {
+        border-color: var(--bordo);
+      }
+
+      .card-top-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .card-num-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow: hidden;
+      }
+      .card-num {
+        font-family: var(--mono);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--bordo);
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .system-card:hover .card-num {
+        transform: translateX(4px);
+      }
+
+      .card-arrow {
+        font-family: var(--mono);
+        font-size: 16px;
+        color: var(--bordo);
+        opacity: 0;
+        transform: translateX(-8px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+      .system-card:hover .card-arrow {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .card-content h3 {
+        font-family: var(--sans);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+        margin: 0 0 10px 0;
+      }
+      .card-content p {
+        font-size: 14.5px;
+        line-height: 1.55;
+        color: var(--dim);
+        margin: 0;
+      }
+
+      /* Closing Strip */
+      .closing-strip {
+        background: var(--ink);
+        color: var(--bg);
+        border: 1px solid var(--ink);
+        padding: 48px 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px;
+        position: relative;
+      }
+      .closing-text-wrap h2 {
+        font-family: var(--sans);
+        font-size: clamp(24px, 3.2vw, 36px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 8px 0;
+        color: #ffffff;
+      }
+      .closing-text-wrap p {
+        font-size: 15px;
+        color: rgba(250, 247, 242, 0.75);
+        margin: 0;
+      }
+      .talk-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--bordo);
+        color: #ffffff;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 14px 28px;
+        border: 1px solid #c9a66b;
+        transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .talk-btn:hover {
+        background: #9b2d45;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(131, 21, 33, 0.4);
+      }
+      .talk-btn:focus-visible {
+        outline: 2px solid #c9a66b;
+        outline-offset: 3px;
+      }
+
+      /* Global Footer */
+      footer {
+        position: relative;
+        z-index: 10;
+        min-height: 52px;
+        background: var(--ink);
+        color: #ffffff;
+        border-top: 1px solid rgba(var(--ink-rgb), 0.2);
+        font-family: var(--mono);
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 16px 24px;
+      }
+      .footer-inner {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .footer-nav {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .footer-link {
+        color: #ffffff;
+        text-decoration: none;
+        opacity: 0.85;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: opacity 0.2s ease, color 0.2s ease;
+      }
+      .footer-link:hover {
+        opacity: 1;
+        color: #f7a0aa;
+      }
+      .footer-link:focus-visible {
+        outline: 2px solid var(--bordo);
+        outline-offset: 2px;
+      }
+
+      /* Modal Sheet (MENU overlay) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(4, 20, 18, 0.65);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-backdrop.open {
+        display: flex;
+      }
+      .modal-card {
+        background: #ffffff;
+        border: 1.5px solid var(--ink);
+        width: min(440px, 100%);
+        box-shadow: 0 24px 60px rgba(4, 20, 18, 0.25);
+        position: relative;
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+      .modal-close {
+        background: transparent;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .modal-body {
+        padding: 24px;
+      }
+      .term-chip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        background: var(--bg);
+        border: 1.5px solid var(--line);
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .term-chip:hover {
+        border-color: var(--bordo);
+        color: var(--bordo);
+        background: #ffffff;
+      }
+
+      /* Responsive Rules */
+      @media (max-width: 900px) {
+        .guides {
+          grid-template-columns: 1fr;
+        }
+        .guide.g-left,
+        .guide.g-right {
+          display: none;
+        }
+        .nav {
+          grid-template-columns: auto 1fr auto;
+        }
+        .nav-menu {
+          padding: 0 12px;
+          gap: 16px;
+        }
+        .systems-grid {
+          grid-template-columns: 1fr;
+        }
+        .provide-container {
+          margin-top: 110px;
+          padding: 0 18px;
+        }
+        .closing-strip {
+          padding: 32px 24px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .nav-menu {
+          font-size: 11px;
+          gap: 10px;
+        }
+        .nav-logo-img {
+          height: 22px;
+        }
+        .filter-bar {
+          gap: 6px;
+        }
+        .filter-tab {
+          padding: 6px 12px;
+          font-size: 11px;
+        }
+        .closing-strip {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+
+      /* Respect Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .bg-canvas-wrap {
+          display: none !important;
+        }
+        .system-card,
+        .card-num,
+        .card-arrow {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Accessibility Skip Link -->
+    <a href="#mainContent" class="skip-link">Skip to main content</a>
+
+    <!-- Fixed 1px vertical guidelines -->
+    <div class="guides" aria-hidden="true">
+      <div class="guide g-left"></div>
+      <div class="guide g-mid"></div>
+      <div class="guide g-right"></div>
+    </div>
+
+    <!-- Drifting Low-Poly Diamonds Canvas -->
+    <div class="bg-canvas-wrap" aria-hidden="true">
+      <canvas id="bgCanvas"></canvas>
+    </div>
+
+    <!-- Top Announcement Bar -->
+    <aside class="topbar" id="topbar" aria-label="Announcement">
+      <a href="/contact" class="topbar-link">
+        <span><strong>New:</strong> Twenty Systems. One Calm Operation — Scope Custom Deployments ↗</span>
+      </a>
+      <button type="button" class="topbar-close" id="topbarClose" aria-label="Dismiss announcement">×</button>
+    </aside>
+
+    <!-- Navigation Header -->
+    <header class="nav" id="nav" role="banner">
+      <a href="/" class="nav-logo" aria-label="duolism Home">
+        <img src="/duolism-logo.png" alt="duolism" class="nav-logo-img" />
+      </a>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <a href="/provide" class="nav-link active" aria-current="page">What We Provide</a>
+        </div>
+        <div class="nav-item">
+          <a href="/contact" class="nav-link">Contact</a>
+        </div>
+      </nav>
+
+      <div class="nav-cta-cell">
+        <button type="button" class="rail-menu-btn-top" id="topMenuBtn">≡ MENU</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="provide-container">
+      <!-- Header -->
+      <section class="provide-header">
+        <div class="mono-pill-label">WHAT WE PROVIDE</div>
+        <h1 class="provide-title">Twenty systems.<br />One calm operation.</h1>
+        <p class="provide-subtitle">
+          AI automation and digital marketing, built around how your business actually works.
+        </p>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <nav class="filter-bar" role="tablist" aria-label="System Categories">
+        <button
+          type="button"
+          class="filter-tab active"
+          role="tab"
+          aria-selected="true"
+          data-cat="all"
+        >
+          All <span class="tab-count">(20)</span>
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-cat="leads-sales"
+        >
+          Leads &amp; Sales <span class="tab-count">(7)</span>
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-cat="customers"
+        >
+          Customers <span class="tab-count">(5)</span>
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-cat="operations"
+        >
+          Operations <span class="tab-count">(6)</span>
+        </button>
+        <button
+          type="button"
+          class="filter-tab"
+          role="tab"
+          aria-selected="false"
+          data-cat="marketing"
+        >
+          Marketing <span class="tab-count">(2)</span>
+        </button>
+      </nav>
+
+      <!-- 2-Column Grid for the 20 Systems -->
+      <section class="systems-grid" id="systemsGrid" aria-label="Systems Grid">
+        <!-- Rendered dynamically from /src/data/systems.js with initial fallback -->
+      </section>
+
+      <!-- Closing Strip -->
+      <section class="closing-strip brackets">
+        <span class="brk brk-tl" aria-hidden="true"></span>
+        <span class="brk brk-tr" aria-hidden="true"></span>
+        <span class="brk brk-bl" aria-hidden="true"></span>
+        <span class="brk brk-br" aria-hidden="true"></span>
+
+        <div class="closing-text-wrap">
+          <h2>Not sure which one you need?</h2>
+          <p>We audit your existing tools and map out the highest-leverage workflows first.</p>
+        </div>
+
+        <a href="/contact" class="talk-btn">
+          <span>Talk to us</span>
+          <span>→</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Global Footer -->
+    <footer role="contentinfo">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="/duolism-logo-white.png" alt="duolism" style="height:18px;width:auto;opacity:0.92;" />
+          <span>· 2026</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="/provide" class="footer-link">What We Provide</a>
+          <a href="/contact" class="footer-link">Contact</a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- MENU Modal Sheet -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card brackets">
+        <span class="brk brk-tl" aria-hidden="true"></span>
+        <span class="brk brk-tr" aria-hidden="true"></span>
+        <span class="brk brk-bl" aria-hidden="true"></span>
+        <span class="brk brk-br" aria-hidden="true"></span>
+
+        <div class="modal-head">
+          <span id="modalTitle">NAVIGATION</span>
+          <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+        </div>
+        <div class="modal-body">
+          <div style="display:grid;gap:10px;">
+            <a href="/provide" class="term-chip"><span>01 · WHAT WE PROVIDE</span> <span>→</span></a>
+            <a href="/contact" class="term-chip"><span>02 · CONTACT</span> <span>→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Systems Data Import & Rendering Script -->
+    <script type="module">
+      import { SYSTEMS_DATA } from '/src/data/systems.js';
+
+      const grid = document.getElementById('systemsGrid');
+      const filterTabs = document.querySelectorAll('.filter-tab');
+
+      function renderCards(filterCat = 'all') {
+        const filtered = filterCat === 'all'
+          ? SYSTEMS_DATA
+          : SYSTEMS_DATA.filter((s) => s.category === filterCat);
+
+        grid.innerHTML = filtered
+          .map(
+            (item) => `
+          <article class="system-card brackets" data-cat="${item.category}">
+            <span class="brk brk-tl" aria-hidden="true"></span>
+            <span class="brk brk-tr" aria-hidden="true"></span>
+            <span class="brk brk-bl" aria-hidden="true"></span>
+            <span class="brk brk-br" aria-hidden="true"></span>
+
+            <div class="card-top-row">
+              <div class="card-num-box">
+                <span class="card-num">${item.number}</span>
+              </div>
+              <span class="card-arrow" aria-hidden="true">→</span>
+            </div>
+
+            <div class="card-content">
+              <h3><strong>${item.title}</strong></h3>
+              <p>${item.description}</p>
+            </div>
+          </article>
+        `
+          )
+          .join('');
+      }
+
+      // Initial Render
+      renderCards('all');
+
+      // Filter Tab Events
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((t) => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('active');
+          tab.setAttribute('aria-selected', 'true');
+          renderCards(tab.dataset.cat);
+        });
+      });
+
+      // Announcement bar close
+      document.getElementById('topbarClose')?.addEventListener('click', () => {
+        document.body.classList.add('topbar-closed');
+      });
+
+      // Navigation MENU Modal
+      const modal = document.getElementById('modalBackdrop');
+      const modalClose = document.getElementById('modalClose');
+      const topMenuBtn = document.getElementById('topMenuBtn');
+
+      function openMenu() {
+        modal.classList.add('open');
+      }
+      function closeMenu() {
+        modal.classList.remove('open');
+      }
+
+      topMenuBtn?.addEventListener('click', openMenu);
+      modalClose?.addEventListener('click', closeMenu);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeMenu();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    </script>
+
+    <!-- Optional Low-Poly Floating Teal & Wine Diamonds (Hero Echo) -->
+    <script type="module">
+      import * as THREE from 'three';
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced && window.WebGLRenderingContext) {
+        initFloatingDiamonds();
+      }
+
+      function initFloatingDiamonds() {
+        const canvas = document.getElementById('bgCanvas');
+        if (!canvas) return;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 50);
+        camera.position.z = 18;
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+        const amb = new THREE.AmbientLight(0xffffff, 1.2);
+        scene.add(amb);
+        const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+        dir.position.set(5, 10, 7);
+        scene.add(dir);
+
+        // Low-poly octahedrons in wine and teal
+        const wineMat = new THREE.MeshStandardMaterial({
+          color: 0x831521,
+          roughness: 0.35,
+          metalness: 0.2
+        });
+        const tealMat = new THREE.MeshStandardMaterial({
+          color: 0x0f3d3a,
+          roughness: 0.35,
+          metalness: 0.2
+        });
+
+        const diamonds = [];
+        const geo = new THREE.OctahedronGeometry(0.7, 0);
+
+        for (let i = 0; i < 9; i++) {
+          const mat = i % 2 === 0 ? wineMat : tealMat;
+          const mesh = new THREE.Mesh(geo, mat);
+          mesh.position.set(
+            (Math.random() - 0.5) * 22,
+            (Math.random() - 0.5) * 16,
+            (Math.random() - 0.5) * 8
+          );
+          mesh.scale.setScalar(0.4 + Math.random() * 0.5);
+          scene.add(mesh);
+          diamonds.push({
+            mesh,
+            rotSpeed: (Math.random() - 0.5) * 0.015,
+            driftSpeed: 0.2 + Math.random() * 0.3,
+            initialY: mesh.position.y
+          });
+        }
+
+        let isVisible = true;
+        document.addEventListener('visibilitychange', () => {
+          isVisible = !document.hidden;
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!isVisible) return;
+          const t = Date.now() * 0.001;
+          diamonds.forEach((d) => {
+            d.mesh.rotation.x += d.rotSpeed;
+            d.mesh.rotation.y += d.rotSpeed * 1.2;
+            d.mesh.position.y = d.initialY + Math.sin(t * d.driftSpeed) * 0.4;
+          });
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+    </script>
+  </body>
+</html>
