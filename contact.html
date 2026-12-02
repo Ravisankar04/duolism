@@ -857,89 +857,6 @@
         background: #ffffff;
       }
 
-      /* Audit Booking Modal */
-      .audit-modal-card {
-        width: min(560px, 100%);
-        max-height: 92vh;
-        overflow-y: auto;
-      }
-      .audit-intro {
-        margin-bottom: 22px;
-      }
-      .audit-headline {
-        font-family: var(--sans);
-        font-size: clamp(20px, 2.2vw, 24px);
-        font-weight: 800;
-        color: var(--ink);
-        margin: 0 0 6px 0;
-        letter-spacing: -0.02em;
-      }
-      .audit-sub {
-        font-size: 13px;
-        line-height: 1.5;
-        color: var(--dim);
-        margin: 0;
-      }
-      .audit-sub code {
-        font-family: var(--mono);
-        background: rgba(var(--ink-rgb), 0.06);
-        padding: 2px 6px;
-        border-radius: 2px;
-        font-size: 11px;
-      }
-      .static-label {
-        display: block;
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--dim);
-        margin-bottom: 8px;
-      }
-      .date-input {
-        font-family: var(--mono);
-        font-size: 14px;
-        padding: 10px 0;
-        color: var(--ink);
-        background: transparent;
-        cursor: pointer;
-        width: 100%;
-        border: none;
-        border-bottom: 1.5px solid var(--line);
-        outline: none;
-        transition: border-color 0.2s ease;
-      }
-      .date-input:focus {
-        border-bottom-color: var(--bordo);
-      }
-      .time-slots-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-        gap: 8px;
-        margin-top: 6px;
-      }
-      .slot-pill {
-        background: var(--bg);
-        border: 1.5px solid var(--line);
-        color: var(--ink);
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 600;
-        padding: 9px 8px;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        border-radius: 2px;
-      }
-      .slot-pill:hover {
-        border-color: var(--bordo);
-      }
-      .slot-pill.active {
-        background: var(--bordo);
-        border-color: var(--bordo);
-        color: #ffffff;
-      }
       .wa-action-link {
         display: inline-flex;
         align-items: center;
@@ -1164,8 +1081,8 @@
                 <span class="brk brk-tr" aria-hidden="true"></span>
                 <span class="brk brk-bl" aria-hidden="true"></span>
                 <span class="brk brk-br" aria-hidden="true"></span>
-                <span>Send Message</span>
-                <span>→</span>
+                <span id="submitBtnLabel">Send Message</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
 
@@ -1205,18 +1122,6 @@
                     +91 90809 14927
                   </a>
                   <span class="row-sub-action">Direct line for active partners</span>
-                </div>
-                <span class="row-slide-arrow" aria-hidden="true">→</span>
-              </div>
-
-              <!-- BOOK A CALL ROW -->
-              <div class="contact-row-item" id="rowCalendar" role="button" tabindex="0" style="cursor:pointer;" title="Click to fix a date, time and schedule your audit">
-                <div class="row-left">
-                  <span class="row-mono-label">BOOK A CALL</span>
-                  <div class="row-val-text">
-                    Free 30-minute automation audit
-                  </div>
-                  <span class="row-sub-action">Fix date &amp; time on Google Calendar</span>
                 </div>
                 <span class="row-slide-arrow" aria-hidden="true">→</span>
               </div>
@@ -1293,84 +1198,12 @@
       </div>
     </div>
 
-    <!-- AUDIT BOOKING MODAL -->
-    <div class="modal-backdrop" id="auditModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
-      <div class="modal-card brackets audit-modal-card">
-        <span class="brk brk-tl" aria-hidden="true"></span>
-        <span class="brk brk-tr" aria-hidden="true"></span>
-        <span class="brk brk-bl" aria-hidden="true"></span>
-        <span class="brk brk-br" aria-hidden="true"></span>
-
-        <div class="modal-head">
-          <span id="auditModalTitle">// FREE 30-MIN AUTOMATION AUDIT</span>
-          <button type="button" class="modal-close" id="auditModalClose" aria-label="Close booking modal">×</button>
-        </div>
-        <div class="modal-body">
-          <div class="audit-intro">
-            <h3 class="audit-headline">Fix a date &amp; time for your audit</h3>
-            <p class="audit-sub">
-              Schedule your 30-minute session. We configure the event in your Google Calendar, invite <code>duolism02@gmail.com</code>, and notify our team on Gmail &amp; WhatsApp.
-            </p>
-          </div>
-
-          <form id="auditBookingForm" class="contact-form" novalidate style="gap:20px;">
-            <!-- CLIENT NAME -->
-            <div class="field-group">
-              <input type="text" id="auditName" class="underline-input" placeholder=" " required />
-              <label for="auditName" class="floating-label">Your Name *</label>
-            </div>
-
-            <!-- WORK EMAIL -->
-            <div class="field-group">
-              <input type="email" id="auditEmail" class="underline-input" placeholder=" " required />
-              <label for="auditEmail" class="floating-label">Work Email *</label>
-            </div>
-
-            <!-- PREFERRED DATE -->
-            <div class="field-group">
-              <label for="auditDate" class="static-label">Preferred Date *</label>
-              <input type="date" id="auditDate" class="date-input" required />
-            </div>
-
-            <!-- TIME SLOT SELECTION -->
-            <div class="field-group">
-              <span class="static-label">Select Time Slot *</span>
-              <div class="time-slots-grid" id="auditTimeSlots">
-                <button type="button" class="slot-pill active" data-time="10:00" data-label="10:00 AM EST (08:30 PM IST)">10:00 AM EST</button>
-                <button type="button" class="slot-pill" data-time="11:30" data-label="11:30 AM EST (10:00 PM IST)">11:30 AM EST</button>
-                <button type="button" class="slot-pill" data-time="14:00" data-label="02:00 PM EST (12:30 AM IST)">02:00 PM EST</button>
-                <button type="button" class="slot-pill" data-time="15:30" data-label="03:30 PM EST (02:00 AM IST)">03:30 PM EST</button>
-                <button type="button" class="slot-pill" data-time="17:00" data-label="05:00 PM EST (03:30 AM IST)">05:00 PM EST</button>
-              </div>
-              <input type="hidden" id="auditSelectedTime" value="10:00" />
-              <input type="hidden" id="auditSelectedTimeLabel" value="10:00 AM EST" />
-            </div>
-
-            <!-- NOTES / FOCUS -->
-            <div class="field-group">
-              <textarea id="auditNotes" class="underline-input underline-textarea" rows="2" placeholder=" "></textarea>
-              <label for="auditNotes" class="floating-label">What workflow or process would you like to automate? (Optional)</label>
-            </div>
-
-            <!-- SUBMIT BUTTON -->
-            <button type="submit" class="submit-btn" id="auditSubmitBtn" style="width:100%;justify-content:center;margin-top:6px;">
-              <span>Confirm &amp; Open Calendar Invite →</span>
-            </button>
-
-            <!-- FEEDBACK ALERT -->
-            <div id="auditAlert" class="form-alert" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-
     <!-- Client Script: Form Handling, Cursor Spotlight, Live Clock & Placeholder Check -->
     <script>
       // 1. CONFIGURATION (Hide any row left as a placeholder or empty)
       const CONTACT_CONFIG = {
         email: 'duolism02@gmail.com',
         whatsapp: '+91 90809 14927',
-        calendarLink: 'https://calendar.google.com',
         social: {
           linkedin: 'https://linkedin.com',
           instagram: 'https://instagram.com',
@@ -1410,7 +1243,7 @@
         });
       }
 
-      // 3. Service Pill Selector
+      // 3. Service Pill Selector (AI Automation / Digital Marketing / Both)
       const pills = document.querySelectorAll('.service-pill');
       const serviceInput = document.getElementById('selectedService');
       pills.forEach((p) => {
@@ -1421,16 +1254,17 @@
           });
           p.classList.add('active');
           p.setAttribute('aria-pressed', 'true');
-          serviceInput.value = p.dataset.val;
+          if (serviceInput) serviceInput.value = p.dataset.val;
         });
       });
 
-      // 4. Contact Form Submission (Dispatches to Gmail & WhatsApp)
+      // 4. Contact Form Submission (Dispatches to WhatsApp & Gmail)
       const form = document.getElementById('contactForm');
       const alertBox = document.getElementById('formAlert');
       const submitBtn = document.getElementById('submitBtn');
+      const submitBtnLabel = document.getElementById('submitBtnLabel');
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         // Spam honeypot check
@@ -1452,70 +1286,72 @@
         }
 
         submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'Sending Message...';
+        if (submitBtnLabel) submitBtnLabel.textContent = 'Sending Message...';
 
-        // 1. Format WhatsApp message
+        // 1. Format WhatsApp message & URL (triggered synchronously to avoid popup blockers)
         const waMessage = `*New Contact Enquiry — Duolism*\n\n` +
           `• *Name:* ${name}\n` +
           `• *Email:* ${email}\n` +
           `• *Service:* ${service}\n` +
           `• *Message:* ${msg}\n\n` +
           `_Sent from duolism.com contact form_`;
-        const waUrl = `https://api.whatsapp.com/send?phone=919080914927&text=${encodeURIComponent(waMessage)}`;
+        const waUrl = `https://wa.me/919080914927?text=${encodeURIComponent(waMessage)}`;
 
-        // 2. Format mailto fallback
+        // 2. Format mailto fallback URL for Gmail
         const mailSubject = `Duolism Enquiry: ${name} (${service})`;
         const mailBody = `Name: ${name}\nEmail: ${email}\nService Area: ${service}\n\nMessage:\n${msg}`;
         const mailUrl = `mailto:duolism02@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
-        // 3. Dispatch to Gmail via FormSubmit AJAX
-        fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            service_area: service,
-            message: msg,
-            _subject: `New Duolism Message from ${name} (${service})`,
-            _template: 'table'
-          })
-        })
-        .then(() => {
-          // Open WhatsApp in new tab
-          try {
-            window.open(waUrl, '_blank');
-          } catch(e) {}
+        // Open WhatsApp synchronously within user gesture
+        try {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          console.warn('WhatsApp tab blocked:', err);
+        }
 
-          alertBox.className = 'form-alert success';
+        // 3. Dispatch to Gmail via FormSubmit AJAX
+        let emailSent = false;
+        try {
+          const res = await fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              service_area: service,
+              message: msg,
+              _replyto: email,
+              _subject: `New Duolism Message from ${name} (${service})`,
+              _template: 'table'
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          emailSent = res.ok && (data.success === true || data.success === 'true');
+        } catch (err) {
+          console.error('Email dispatch error:', err);
+        }
+
+        alertBox.className = 'form-alert success';
+        if (emailSent) {
           alertBox.innerHTML = `
-            <strong>Message Dispatched Successfully!</strong><br />
-            Delivered directly to our Gmail (<code>duolism02@gmail.com</code>). 
+            <strong>Message Dispatched to Gmail &amp; WhatsApp!</strong><br />
+            Sent to <code>duolism02@gmail.com</code> and opened for WhatsApp (<code>+91 90809 14927</code>).
             <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="${waUrl}" target="_blank" rel="noopener" class="wa-action-link">
-                <span>Open in WhatsApp (+91 90809 14927)</span> →
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-link">
+                <span>Open in WhatsApp</span> →
               </a>
             </div>
           `;
-          submitBtn.disabled = true;
-          submitBtn.style.opacity = '0.7';
-          submitBtn.querySelector('span').textContent = 'Message Dispatched ✓';
-        })
-        .catch((err) => {
-          console.error('Email dispatch error:', err);
-          try {
-            window.open(waUrl, '_blank');
-          } catch(e) {}
-
-          alertBox.className = 'form-alert success';
+        } else {
           alertBox.innerHTML = `
-            <strong>Message Prepared!</strong><br />
-            Please confirm your dispatch via WhatsApp or Gmail:
+            <strong>Message Ready for WhatsApp &amp; Gmail!</strong><br />
+            Confirm or open either channel below to send directly to <code>+91 90809 14927</code> and <code>duolism02@gmail.com</code>:
             <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="${waUrl}" target="_blank" rel="noopener" class="wa-action-link">
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-link">
                 <span>Send on WhatsApp</span> →
               </a>
               <a href="${mailUrl}" class="mail-action-link">
@@ -1523,176 +1359,11 @@
               </a>
             </div>
           `;
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-          submitBtn.querySelector('span').textContent = 'Send Message →';
-        });
-      });
-
-      // 5. Free 30-Minute Automation Audit Modal & Calendar Dispatch
-      const auditModal = document.getElementById('auditModalBackdrop');
-      const auditModalClose = document.getElementById('auditModalClose');
-      const rowCalendar = document.getElementById('rowCalendar');
-      const auditForm = document.getElementById('auditBookingForm');
-      const auditAlert = document.getElementById('auditAlert');
-      const auditSubmitBtn = document.getElementById('auditSubmitBtn');
-      const auditDateInput = document.getElementById('auditDate');
-
-      // Set minimum date to tomorrow
-      if (auditDateInput) {
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        const yyyy = tomorrow.getFullYear();
-        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-        const dd = String(tomorrow.getDate()).padStart(2, '0');
-        const minStr = `${yyyy}-${mm}-${dd}`;
-        auditDateInput.min = minStr;
-        auditDateInput.value = minStr;
-      }
-
-      // Time slot pill selection
-      const slotPills = document.querySelectorAll('.slot-pill');
-      const selectedTimeInput = document.getElementById('auditSelectedTime');
-      const selectedTimeLabelInput = document.getElementById('auditSelectedTimeLabel');
-
-      slotPills.forEach((pill) => {
-        pill.addEventListener('click', () => {
-          slotPills.forEach((p) => p.classList.remove('active'));
-          pill.classList.add('active');
-          if (selectedTimeInput) selectedTimeInput.value = pill.dataset.time;
-          if (selectedTimeLabelInput) selectedTimeLabelInput.value = pill.dataset.label;
-        });
-      });
-
-      function openAuditModal() {
-        if (auditModal) {
-          auditModal.classList.add('open');
-          document.getElementById('auditName')?.focus();
-        }
-      }
-      function closeAuditModal() {
-        if (auditModal) {
-          auditModal.classList.remove('open');
-        }
-      }
-
-      rowCalendar?.addEventListener('click', (e) => {
-        e.preventDefault();
-        openAuditModal();
-      });
-      rowCalendar?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          openAuditModal();
-        }
-      });
-      auditModalClose?.addEventListener('click', closeAuditModal);
-      auditModal?.addEventListener('click', (e) => {
-        if (e.target === auditModal) closeAuditModal();
-      });
-
-      // Submit Audit Form -> Generate Google Calendar Invite with Duolism Invited & Notify
-      auditForm?.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const name = document.getElementById('auditName').value.trim();
-        const email = document.getElementById('auditEmail').value.trim();
-        const dateVal = document.getElementById('auditDate').value;
-        const timeVal = document.getElementById('auditSelectedTime').value || '10:00';
-        const timeLabel = document.getElementById('auditSelectedTimeLabel')?.value || '10:00 AM EST';
-        const notes = document.getElementById('auditNotes').value.trim();
-
-        if (!name || !email || !dateVal) {
-          auditAlert.className = 'form-alert error';
-          auditAlert.textContent = 'Please fill out your name, email, and preferred date.';
-          return;
         }
 
-        auditSubmitBtn.disabled = true;
-        auditSubmitBtn.querySelector('span').textContent = 'Opening Calendar & Notifying...';
-
-        // 1. Calculate UTC ISO timestamps for Google Calendar
-        const startDateTime = new Date(`${dateVal}T${timeVal.padStart(5, '0')}:00`);
-        const validStart = isNaN(startDateTime.getTime()) ? new Date() : startDateTime;
-        const endDateTime = new Date(validStart.getTime() + 30 * 60 * 1000); // 30 minutes
-
-        function toGCalIso(d) {
-          return d.toISOString().replace(/-|:|\.\d\d\d/g, '');
-        }
-
-        const startIso = toGCalIso(validStart);
-        const endIso = toGCalIso(endDateTime);
-
-        const eventTitle = `Free 30-Min Automation Audit — Duolism x ${name}`;
-        const eventDescription = `Free 30-Minute Automation Audit with Duolism.\n\n` +
-          `• Client: ${name} (${email})\n` +
-          `• Scheduled Slot: ${dateVal} at ${timeLabel}\n` +
-          `• Focus / Notes: ${notes || 'AI automation and digital marketing systems'}\n\n` +
-          `Meeting Agenda:\n` +
-          `1. Analyze manual workflow bottlenecks & repetitive tasks\n` +
-          `2. High-impact AI automation architecture (agents, voice, lead qualification)\n` +
-          `3. Lead generation & marketing scaling roadmap\n\n` +
-          `Duolism Contacts:\n` +
-          `Email: duolism02@gmail.com\n` +
-          `WhatsApp: +91 90809 14927\n` +
-          `Website: https://duolism.com`;
-
-        // Google Calendar render URL:
-        // Automatically adds duolism02@gmail.com as a guest/invitee
-        const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventTitle)}&dates=${startIso}/${endIso}&details=${encodeURIComponent(eventDescription)}&add=${encodeURIComponent('duolism02@gmail.com')}`;
-
-        // 2. WhatsApp notification text
-        const waAuditText = `*New 30-Min Automation Audit Booked — Duolism*\n\n` +
-          `• *Client Name:* ${name}\n` +
-          `• *Email:* ${email}\n` +
-          `• *Date:* ${dateVal}\n` +
-          `• *Time Slot:* ${timeLabel}\n` +
-          `• *Focus Notes:* ${notes || 'Standard 30-min automation audit'}\n\n` +
-          `_Calendar invite generated with duolism02@gmail.com_`;
-        const waAuditUrl = `https://api.whatsapp.com/send?phone=919080914927&text=${encodeURIComponent(waAuditText)}`;
-
-        // 3. Immediately dispatch booking to duolism02@gmail.com via FormSubmit
-        fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: `New Meeting Booked: 30-Min Audit with ${name} (${dateVal} @ ${timeLabel})`,
-            event: 'Free 30-Minute Automation Audit',
-            client_name: name,
-            client_email: email,
-            scheduled_date: dateVal,
-            scheduled_time: timeLabel,
-            notes: notes || 'None',
-            calendar_link: gcalUrl
-          })
-        }).catch(console.error);
-
-        // 4. Open Google Calendar in new tab
-        try {
-          window.open(gcalUrl, '_blank');
-        } catch (err) {
-          console.warn('Popup blocked:', err);
-        }
-
-        // 5. Update UI state with success & WhatsApp confirmation button
-        auditAlert.className = 'form-alert success';
-        auditAlert.innerHTML = `
-          <strong>Audit Scheduled!</strong><br />
-          Google Calendar event opened with <code>duolism02@gmail.com</code> invited. A confirmation notification has also been dispatched to our Gmail & WhatsApp.
-          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-            <a href="${gcalUrl}" target="_blank" rel="noopener" class="wa-action-link" style="background:var(--bordo);">
-              <span>Re-open Calendar Invite</span> ↗
-            </a>
-            <a href="${waAuditUrl}" target="_blank" rel="noopener" class="wa-action-link">
-              <span>Notify on WhatsApp (+91 90809 14927)</span> →
-            </a>
-          </div>
-        `;
-
-        auditSubmitBtn.querySelector('span').textContent = 'Audit Scheduled ✓';
-      });
-        submitBtn.style.opacity = '0.6';
-        submitBtn.querySelector('span').textContent = 'Message Dispatched ✓';
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        if (submitBtnLabel) submitBtnLabel.textContent = 'Message Dispatched ✓';
       });
 
       // 5. Desktop Cursor Spotlight inside Wine Panel
