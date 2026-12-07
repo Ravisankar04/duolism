@@ -1,8 +1,10 @@
+import 'dotenv/config';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import contactHandler from './api/contact.js';
 
 export default defineConfig(() => {
   return {
@@ -31,6 +33,28 @@ export default defineConfig(() => {
       {
         name: 'multi-page-routing',
         configureServer(server) {
+          server.middlewares.use('/api/contact', (req, res) => {
+            let raw = '';
+            req.on('data', (chunk) => {
+              raw += chunk;
+            });
+            req.on('end', async () => {
+              const expressLikeRes = {
+                statusCode: 200,
+                status(code: number) {
+                  this.statusCode = code;
+                  return this;
+                },
+                json(payload: unknown) {
+                  res.statusCode = this.statusCode;
+                  res.setHeader('Content-Type', 'application/json');
+                  res.end(JSON.stringify(payload));
+                  return this;
+                },
+              };
+              await contactHandler({method: req.method, body: raw}, expressLikeRes);
+            });
+          });
           server.middlewares.use((req, res, next) => {
             const url = req.url ? req.url.split('?')[0] : '';
             if (url === '/contact' || url === '/contact/') {

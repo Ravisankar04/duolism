@@ -1247,8 +1247,8 @@
         submitBtn.disabled = true;
         if (submitBtnLabel) submitBtnLabel.textContent = 'Sending...';
 
-        // Dispatch silently in background to Vercel /api/contact (WhatsApp + Email) and FormSubmit (Gmail)
-        await Promise.allSettled([
+        // Dispatch silently in background to /api/contact (WhatsApp + Email) and FormSubmit (Gmail)
+        const [apiRes, fsRes] = await Promise.allSettled([
           fetch('/api/contact', {
             method: 'POST',
             keepalive: true,
@@ -1262,7 +1262,7 @@
               service: service,
               message: msg
             })
-          }).catch(() => null),
+          }).then(async (r) => (r.ok ? await r.json().catch(() => ({})) : null)),
           fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
             method: 'POST',
             keepalive: true,
@@ -1279,23 +1279,37 @@
               _subject: `New Duolism Message from ${name} (${service})`,
               _template: 'table'
             })
-          }).catch(() => null)
+          }).then(async (r) => (r.ok ? await r.json().catch(() => ({})) : null))
         ]);
 
-        alertBox.className = 'form-alert success';
-        alertBox.textContent = 'Message sent. We reply within 24 hours.';
+        const apiDelivered = apiRes.status === 'fulfilled' && Boolean(apiRes.value && apiRes.value.delivered);
+        const fsDelivered =
+          fsRes.status === 'fulfilled' &&
+          Boolean(fsRes.value && (fsRes.value.success === true || fsRes.value.success === 'true'));
 
-        form.reset();
-        pills.forEach((item, idx) => {
-          const isFirst = idx === 0;
-          item.classList.toggle('active', isFirst);
-          item.setAttribute('aria-pressed', isFirst ? 'true' : 'false');
-        });
-        if (serviceInput) serviceInput.value = 'AI Automation';
+        if (apiDelivered || fsDelivered) {
+          alertBox.className = 'form-alert success';
+          alertBox.textContent = 'Message sent. We reply within 24 hours.';
 
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-        if (submitBtnLabel) submitBtnLabel.textContent = 'Message Sent ✓';
+          form.reset();
+          pills.forEach((item, idx) => {
+            const isFirst = idx === 0;
+            item.classList.toggle('active', isFirst);
+            item.setAttribute('aria-pressed', isFirst ? 'true' : 'false');
+          });
+          if (serviceInput) serviceInput.value = 'AI Automation';
+
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          if (submitBtnLabel) submitBtnLabel.textContent = 'Message Sent ✓';
+        } else {
+          alertBox.className = 'form-alert error';
+          alertBox.textContent =
+            'Message delivery is not configured on the server yet. Please email duolism02@gmail.com or WhatsApp +91 90809 14927 directly.';
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          if (submitBtnLabel) submitBtnLabel.textContent = 'Send Message';
+        }
       });
 
       // 5. Desktop Cursor Spotlight inside Wine Panel
