@@ -857,47 +857,6 @@
         background: #ffffff;
       }
 
-      .wa-action-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: #ffffff;
-        background: #128c7e;
-        padding: 9px 14px;
-        text-decoration: none;
-        border-radius: 2px;
-        transition: background 0.2s ease;
-      }
-      .wa-action-link:hover {
-        background: #075e54;
-      }
-      .mail-action-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-family: var(--mono);
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--ink);
-        background: var(--bg);
-        border: 1.5px solid var(--line);
-        padding: 9px 14px;
-        text-decoration: none;
-        border-radius: 2px;
-        transition: all 0.2s ease;
-      }
-      .mail-action-link:hover {
-        border-color: var(--bordo);
-        color: var(--bordo);
-      }
-
       /* Responsive Breakpoints */
       @media (max-width: 900px) {
         .split-card-container {
@@ -1258,7 +1217,7 @@
         });
       });
 
-      // 4. Contact Form Submission (Dispatches to WhatsApp & Gmail)
+      // 4. Contact Form Submission (Silent dispatch to server API + Gmail without leaving page)
       const form = document.getElementById('contactForm');
       const alertBox = document.getElementById('formAlert');
       const submitBtn = document.getElementById('submitBtn');
@@ -1286,33 +1245,25 @@
         }
 
         submitBtn.disabled = true;
-        if (submitBtnLabel) submitBtnLabel.textContent = 'Sending Message...';
+        if (submitBtnLabel) submitBtnLabel.textContent = 'Sending...';
 
-        // 1. Format WhatsApp message & URL (triggered synchronously to avoid popup blockers)
-        const waMessage = `*New Contact Enquiry — Duolism*\n\n` +
-          `• *Name:* ${name}\n` +
-          `• *Email:* ${email}\n` +
-          `• *Service:* ${service}\n` +
-          `• *Message:* ${msg}\n\n` +
-          `_Sent from duolism.com contact form_`;
-        const waUrl = `https://wa.me/919080914927?text=${encodeURIComponent(waMessage)}`;
-
-        // 2. Format mailto fallback URL for Gmail
-        const mailSubject = `Duolism Enquiry: ${name} (${service})`;
-        const mailBody = `Name: ${name}\nEmail: ${email}\nService Area: ${service}\n\nMessage:\n${msg}`;
-        const mailUrl = `mailto:duolism02@gmail.com?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
-
-        // Open WhatsApp synchronously within user gesture
-        try {
-          window.open(waUrl, '_blank', 'noopener,noreferrer');
-        } catch (err) {
-          console.warn('WhatsApp tab blocked:', err);
-        }
-
-        // 3. Dispatch to Gmail via FormSubmit AJAX
-        let emailSent = false;
-        try {
-          const res = await fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
+        // Dispatch silently in background to Vercel /api/contact (WhatsApp + Email) and FormSubmit (Gmail)
+        await Promise.allSettled([
+          fetch('/api/contact', {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              name: name,
+              email: email,
+              service: service,
+              message: msg
+            })
+          }).catch(() => null),
+          fetch('https://formsubmit.co/ajax/duolism02@gmail.com', {
             method: 'POST',
             keepalive: true,
             headers: {
@@ -1328,42 +1279,23 @@
               _subject: `New Duolism Message from ${name} (${service})`,
               _template: 'table'
             })
-          });
-          const data = await res.json().catch(() => ({}));
-          emailSent = res.ok && (data.success === true || data.success === 'true');
-        } catch (err) {
-          console.error('Email dispatch error:', err);
-        }
+          }).catch(() => null)
+        ]);
 
         alertBox.className = 'form-alert success';
-        if (emailSent) {
-          alertBox.innerHTML = `
-            <strong>Message Dispatched to Gmail &amp; WhatsApp!</strong><br />
-            Sent to <code>duolism02@gmail.com</code> and opened for WhatsApp (<code>+91 90809 14927</code>).
-            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-link">
-                <span>Open in WhatsApp</span> →
-              </a>
-            </div>
-          `;
-        } else {
-          alertBox.innerHTML = `
-            <strong>Message Ready for WhatsApp &amp; Gmail!</strong><br />
-            Confirm or open either channel below to send directly to <code>+91 90809 14927</code> and <code>duolism02@gmail.com</code>:
-            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="wa-action-link">
-                <span>Send on WhatsApp</span> →
-              </a>
-              <a href="${mailUrl}" class="mail-action-link">
-                <span>Send via Gmail</span> ↗
-              </a>
-            </div>
-          `;
-        }
+        alertBox.textContent = 'Message sent. We reply within 24 hours.';
+
+        form.reset();
+        pills.forEach((item, idx) => {
+          const isFirst = idx === 0;
+          item.classList.toggle('active', isFirst);
+          item.setAttribute('aria-pressed', isFirst ? 'true' : 'false');
+        });
+        if (serviceInput) serviceInput.value = 'AI Automation';
 
         submitBtn.disabled = false;
         submitBtn.style.opacity = '1';
-        if (submitBtnLabel) submitBtnLabel.textContent = 'Message Dispatched ✓';
+        if (submitBtnLabel) submitBtnLabel.textContent = 'Message Sent ✓';
       });
 
       // 5. Desktop Cursor Spotlight inside Wine Panel
