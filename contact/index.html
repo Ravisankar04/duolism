@@ -1016,6 +1016,14 @@
                 >
                   Both
                 </button>
+                <button
+                  type="button"
+                  class="service-pill"
+                  data-val="Google Shopping Feed Audit"
+                  aria-pressed="false"
+                >
+                  Google Shopping Feed Audit
+                </button>
               </div>
               <input type="hidden" id="selectedService" name="service" value="AI Automation" />
             </div>
@@ -1202,20 +1210,24 @@
         });
       }
 
-      // 3. Service Pill Selector (AI Automation / Digital Marketing / Both)
+      // 3. Service pill selector
       const pills = document.querySelectorAll('.service-pill');
       const serviceInput = document.getElementById('selectedService');
-      pills.forEach((p) => {
-        p.addEventListener('click', () => {
-          pills.forEach((item) => {
-            item.classList.remove('active');
-            item.setAttribute('aria-pressed', 'false');
-          });
-          p.classList.add('active');
-          p.setAttribute('aria-pressed', 'true');
-          if (serviceInput) serviceInput.value = p.dataset.val;
+      function selectService(pill) {
+        pills.forEach((item) => {
+          const selected = item === pill;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
         });
-      });
+        if (serviceInput) serviceInput.value = pill.dataset.val;
+      }
+
+      pills.forEach((pill) => pill.addEventListener('click', () => selectService(pill)));
+      const auditInquiry = new URLSearchParams(window.location.search).get('service') === 'feed-audit';
+      const defaultPill = auditInquiry
+        ? document.querySelector('.service-pill[data-val="Google Shopping Feed Audit"]')
+        : pills[0];
+      if (defaultPill) selectService(defaultPill);
 
       // 4. Contact Form Submission (Silent dispatch to server API + Gmail without leaving page)
       const form = document.getElementById('contactForm');
@@ -1292,12 +1304,7 @@
           alertBox.textContent = 'Message sent. We reply within 24 hours.';
 
           form.reset();
-          pills.forEach((item, idx) => {
-            const isFirst = idx === 0;
-            item.classList.toggle('active', isFirst);
-            item.setAttribute('aria-pressed', isFirst ? 'true' : 'false');
-          });
-          if (serviceInput) serviceInput.value = 'AI Automation';
+          if (defaultPill) selectService(defaultPill);
 
           submitBtn.disabled = false;
           submitBtn.style.opacity = '1';

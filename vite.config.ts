@@ -17,11 +17,9 @@ export default defineConfig(() => {
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
-        closeBundle(error?: Error): void {
-          if (error) {
-            return;
-          }
-          const distDir = path.resolve(__dirname, 'dist');
+        writeBundle(output): void {
+          if (!output.dir) return;
+          const distDir = path.resolve(__dirname, output.dir);
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
@@ -61,6 +59,8 @@ export default defineConfig(() => {
               req.url = '/contact/index.html' + (req.url && req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
             } else if (url === '/provide' || url === '/provide/') {
               req.url = '/provide/index.html' + (req.url && req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
+            } else if (url === '/feed-audit' || url === '/feed-audit/') {
+              req.url = '/feed-audit/index.html' + (req.url && req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
             } else if (url === '/how-it-works' || url === '/how-it-works/') {
               req.url = '/how-it-works/index.html' + (req.url && req.url.includes('?') ? '?' + req.url.split('?')[1] : '');
             }
@@ -81,6 +81,7 @@ export default defineConfig(() => {
           howItWorks: path.resolve(__dirname, 'how-it-works/index.html'),
           provide: path.resolve(__dirname, 'provide/index.html'),
           contact: path.resolve(__dirname, 'contact/index.html'),
+          feedAudit: path.resolve(__dirname, 'feed-audit/index.html'),
           privacy: path.resolve(__dirname, 'privacy.html'),
           terms: path.resolve(__dirname, 'terms.html'),
         },

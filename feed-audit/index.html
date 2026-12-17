@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Shopping Feed Audit · Duolism</title>
+  <meta name="description" content="Get a prioritized report on your Google Shopping product feed. One CSV or TSV export, one corrected-file rerun, and a clear list of changes for your team.">
+  <link rel="canonical" href="https://www.duolism.in/feed-audit">
+  <link rel="stylesheet" href="/feed-audit/audit.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap navigation">
+      <a href="/" class="wordmark">DUOLISM</a>
+      <nav aria-label="Main navigation">
+        <a href="/provide">What we provide</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Google Shopping feed audit</p>
+        <h1>Find feed errors before you upload.</h1>
+        <p class="intro">Send one product feed export. Get a prioritized report with affected rows, the fields to check, and suggested changes your team can work through.</p>
+        <div class="actions">
+          <a class="button" href="/contact?service=feed-audit">Request an audit</a>
+          <a href="#sample">See a sample report</a>
+        </div>
+      </div>
+      <aside class="offer" aria-labelledby="offer-title">
+        <h2 id="offer-title" class="eyebrow">Fixed-price pilot</h2>
+        <p class="price">USD 149</p>
+        <ul>
+          <li>One UTF-8 CSV or TSV export, up to 5,000 product rows and 2 MiB</li>
+          <li>Prioritized findings and a downloadable CSV</li>
+          <li>One corrected-file rerun within seven days of delivery</li>
+        </ul>
+        <p class="delivery">Target delivery within one business day after we accept the file and confirm payment.</p>
+      </aside>
+    </section>
+    <section id="sample" class="report">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Fictional product data</p>
+          <h2>Sample findings</h2>
+        </div>
+        <a href="/feed-audit-sample.csv" download>Download full sample CSV</a>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sample audit findings">
+        <table>
+          <thead><tr><th scope="col">Line</th><th scope="col">Field</th><th scope="col">Suggested fix</th></tr></thead>
+          <tbody>
+            <tr><td>3</td><td><code>description</code></td><td>Supply the required product description.</td></tr>
+            <tr><td>3</td><td><code>price</code></td><td>Use an amount and currency code, such as <code>24.90 USD</code>.</td></tr>
+            <tr><td>4</td><td><code>id</code></td><td>Assign a unique ID. This ID first appears on line 2.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="scope" aria-label="Scope of the audit">
+      <div>
+        <h2>What to send</h2>
+        <p>A product feed with Google Shopping attribute headers such as <code>id</code>, <code>title</code> and <code>price</code>. We’ll arrange the file handoff after confirming scope. Keep your store credentials private.</p>
+      </div>
+      <div>
+        <h2>What the report covers</h2>
+        <p>Checks include missing attributes, duplicate IDs, price and availability formats, and selected identifier and variant checks. Use Merchant Center to verify live product pages and listing eligibility.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/contact">Contact Duolism</a></footer>
+</body>
+</html>

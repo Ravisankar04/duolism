@@ -1,0 +1,9 @@
+line,item_id,severity,field,action
+3,LIN-SND,error,description,Supply this required attribute.
+3,LIN-SND,error,price,"Use an amount, a space and a three-letter currency code, e.g. 24.90 USD."
+4,MUG-BLU,error,availability,"Use in_stock, out_of_stock, preorder or backorder."
+4,MUG-BLU,error,id,Assign a unique stable ID. This ID first appears on line 2.
+4,MUG-BLU,error,image_link,Use an absolute HTTP or HTTPS URL without credentials or whitespace.
+4,MUG-BLU,warning,gtin,Check length and check digit against the manufacturer's GTIN.
+4,MUG-BLU,warning,item_group_id,Confirm that grouped products include a distinguishing variant attribute.
+5,BOT-AMB,warning,availability_date,Provide the expected availability as an ISO 8601 timestamp.
