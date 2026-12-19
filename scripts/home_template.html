@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DUOLISM — Thinking Machines | AI Automation &amp; Digital Marketing</title>
-    <meta name="description" content="Duolism — Thinking Machines. AI automation (workflow automations, AI agents, chatbots, voice receptionists) and digital marketing." />
-    <meta property="og:title" content="DUOLISM — Thinking Machines" />
-    <meta property="og:description" content="AI automation and digital marketing agency. Twenty systems. One calm operation." />
+    <title>AI Agents &amp; Workflow Automation | Duolism</title>
+    <meta name="description" content="Duolism builds AI agents and workflow automation for enquiries, bookings, customer support and admin." />
+    <meta property="og:title" content="AI Agents &amp; Workflow Automation | Duolism" />
+    <meta property="og:description" content="AI agents and workflow automation for enquiries, bookings, support and admin." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="canonical" href="https://duolism.com/" />
+    <link rel="canonical" href="https://www.duolism.in/" />
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     <link rel="icon" type="image/png" href="/duolism-logo.png" />
     
@@ -720,16 +720,8 @@ __FONT_FACES__
         margin-bottom: 24px;
         max-width: 580px;
       }
-      .unleash {
-        font-family: var(--mono);
-        font-size: 11px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--bordo);
-        margin-bottom: 12px;
-        font-weight: 700;
-      }
       .hl-stack {
+        margin: 0;
         display: flex;
         align-items: baseline;
         gap: 16px;
@@ -738,7 +730,7 @@ __FONT_FACES__
       .hl-box {
         font-family: var(--sans);
         font-weight: 900;
-        font-size: clamp(44px, 8vw, 96px);
+        font-size: clamp(34px, 7.5vw, 82px);
         line-height: 0.95;
         letter-spacing: -0.04em;
         color: var(--ink);
@@ -752,14 +744,6 @@ __FONT_FACES__
         max-width: 600px;
         color: var(--ink);
         margin: 12px 0 6px;
-        z-index: 10;
-      }
-      .hero-audience {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--bordo);
-        margin: 0 0 20px;
-        letter-spacing: 0.04em;
         z-index: 10;
       }
       .hero-actions {
@@ -905,47 +889,6 @@ __FONT_FACES__
       @keyframes marqueeAnim {
         0% { transform: translateX(0); }
         100% { transform: translateX(-50%); }
-      }
-
-      /* Section: The Problem */
-      .problem-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px;
-      }
-      @media (max-width: 768px) {
-        .problem-grid { grid-template-columns: 1fr; }
-      }
-      .problem-card {
-        background: rgba(var(--bg-rgb), 0.95);
-        border: 1px solid var(--line);
-        padding: clamp(24px, 4vw, 40px);
-        position: relative;
-        transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
-      .problem-card:hover {
-        border-color: var(--bordo);
-        transform: translateY(-4px);
-        box-shadow: 0 12px 32px rgba(131, 21, 33, 0.08);
-      }
-      .card-idx {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--bordo);
-        font-weight: 700;
-        margin-bottom: 16px;
-      }
-      .card-title {
-        font-family: var(--sans);
-        font-size: 22px;
-        font-weight: 700;
-        margin: 0 0 10px;
-      }
-      .card-desc {
-        font-size: 15px;
-        color: var(--dim);
-        line-height: 1.55;
-        margin: 0;
       }
 
       /* Section: What We Do */
@@ -1273,19 +1216,6 @@ __FONT_FACES__
         border-width: 2px;
         box-shadow: 0 12px 40px rgba(131, 21, 33, 0.1);
       }
-      .pkg-feat-badge {
-        position: absolute;
-        top: -12px;
-        right: 24px;
-        background: var(--bordo);
-        color: #fff;
-        font-family: var(--mono);
-        font-size: 10px;
-        font-weight: 700;
-        padding: 3px 10px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
       .pkg-name {
         font-family: var(--sans);
         font-size: 26px;
@@ -1325,42 +1255,6 @@ __FONT_FACES__
         font-family: var(--mono);
         font-size: 12px;
         color: var(--dim);
-      }
-
-      /* Section: Promises */
-      .promises-list {
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid var(--line);
-      }
-      .promise-row {
-        display: grid;
-        grid-template-columns: 60px 240px 1fr;
-        gap: 24px;
-        padding: 24px 0;
-        border-bottom: 1px solid var(--line);
-        align-items: baseline;
-        transition: background 0.2s;
-      }
-      @media (max-width: 768px) {
-        .promise-row { grid-template-columns: 1fr; gap: 8px; }
-      }
-      .promise-idx {
-        font-family: var(--mono);
-        font-size: 12px;
-        color: var(--bordo);
-        font-weight: 700;
-      }
-      .promise-title {
-        font-family: var(--sans);
-        font-size: 18px;
-        font-weight: 700;
-      }
-      .promise-desc {
-        font-size: 15px;
-        color: var(--dim);
-        line-height: 1.5;
-        margin: 0;
       }
 
       /* Section: FAQ */
@@ -1637,7 +1531,7 @@ __FONT_FACES__
     <!-- Top Announcement Bar -->
     <div class="topbar" id="topbar">
       <a href="/provide" class="topbar-link" id="topbarAction">
-        <span><strong>NEW:</strong> TWENTY SYSTEMS. ONE CALM OPERATION — EXPLORE WHAT WE PROVIDE ↗</span>
+        <span>Explore AI agents and workflow automation ↗</span>
       </a>
       <button type="button" class="topbar-close" id="topbarClose" aria-label="Dismiss announcement">×</button>
     </div>
@@ -1650,7 +1544,7 @@ __FONT_FACES__
 
       <nav class="nav-menu" aria-label="Primary">
         <div class="nav-item">
-          <a href="/provide" class="nav-link scramble-hover">What We Provide</a>
+          <a href="/provide" class="nav-link scramble-hover">AI Agents &amp; Automation</a>
         </div>
         <div class="nav-item">
           <a href="/contact" class="nav-link scramble-hover">Contact</a>
@@ -1732,27 +1626,25 @@ __FONT_FACES__
           </div>
 
           <div class="intro-hl-wrap rv d2">
-            <div class="unleash scramble-on-scroll">UNLEASH THE POWER OF</div>
-            <div class="hl-stack">
-              <div class="hl-box brackets">
+            <h1 class="hl-stack">
+              <span class="hl-box brackets">
                 <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-                <span>Thinking</span>
-              </div>
-              <div class="hl-box brackets">
+                <span>AI agents</span>
+              </span>
+              <span class="hl-box brackets">
                 <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-                <span>Machines</span>
-              </div>
-            </div>
-            <p class="intro-sub rv d3">Autonomous AI agents, digital marketing &amp; production workflow automation.</p>
-            <p class="hero-audience rv d3">Built for real estate, healthcare, professional services and e-commerce.</p>
+                <span>&amp; automation</span>
+              </span>
+            </h1>
+            <p class="intro-sub rv d3">Reply to enquiries, book appointments and automate routine work in the tools you already use.</p>
             
             <div class="hero-actions rv d4">
-              <a href="/provide" class="hero-btn primary magnetic" data-cursor="VIEW">See what we build →</a>
-              <a href="/contact" class="hero-btn secondary magnetic" data-cursor="OPEN">Book a free audit</a>
+              <a href="/provide" class="hero-btn primary magnetic" data-cursor="VIEW">Explore AI services →</a>
+              <a href="/contact" class="hero-btn secondary magnetic" data-cursor="OPEN">Request a demo</a>
             </div>
           </div>
 
-          <a href="#problem" class="scroll-link rv d4" aria-label="Scroll to Problem section">
+          <a href="#what-we-do" class="scroll-link rv d4" aria-label="Scroll to AI services">
             <span>SCROLL</span>
             <span class="scroll-arrow-box brackets">
               <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
@@ -1790,81 +1682,39 @@ __FONT_FACES__
         </div>
       </section>
 
-      <!-- ================= SECTION 3: THE PROBLEM ================= -->
-      <section id="problem" class="home-sec" data-section="PROBLEM" data-rail="10">
-        <div class="sec-inner">
-          <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">03 · THE PROBLEM</span>
-            <h2 class="sec-title">Your best people are doing copy-and-paste.</h2>
-          </div>
-          <div class="problem-grid">
-            <div class="problem-card brackets">
-              <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-              <div class="card-idx">01</div>
-              <h3 class="card-title">Slow replies</h3>
-              <p class="card-desc">A lead that waits hours is a lead that goes elsewhere.</p>
-            </div>
-            <div class="problem-card brackets">
-              <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-              <div class="card-idx">02</div>
-              <h3 class="card-title">Forgotten follow-ups</h3>
-              <p class="card-desc">Good prospects slip through when follow-up depends on memory.</p>
-            </div>
-            <div class="problem-card brackets">
-              <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-              <div class="card-idx">03</div>
-              <h3 class="card-title">Tab-hopping</h3>
-              <p class="card-desc">Data gets retyped between your CRM, inbox, calendar and spreadsheets.</p>
-            </div>
-            <div class="problem-card brackets">
-              <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-              <div class="card-idx">04</div>
-              <h3 class="card-title">Reports that take days</h3>
-              <p class="card-desc">Numbers are compiled by hand, so decisions come late.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= SECTION 4: WHAT WE DO ================= -->
       <section id="what-we-do" class="home-sec" data-section="WHAT WE DO" data-rail="20">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">04 · WHAT WE DO</span>
-            <h2 class="sec-title">Two disciplines. One system.</h2>
+            <span class="sec-kicker scramble-on-scroll">WHAT WE DO</span>
+            <h2 class="sec-title">What we build</h2>
           </div>
           <div class="what-grid">
             <div class="what-col brackets">
               <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
               <div class="what-col-head">
-                <h3 class="what-col-name">AI Automation</h3>
-                <span class="what-badge">AUTONOMOUS</span>
+                <h3 class="what-col-name">AI agents</h3>
               </div>
               <ul class="what-list">
-                <li class="what-item"><span class="what-check">✓</span> Workflow automation</li>
-                <li class="what-item"><span class="what-check">✓</span> AI agents and chatbots</li>
-                <li class="what-item"><span class="what-check">✓</span> Voice receptionists</li>
-                <li class="what-item"><span class="what-check">✓</span> CRM and tool integrations</li>
-                <li class="what-item"><span class="what-check">✓</span> Document processing</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Answer enquiries and qualify leads</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Book appointments and answer calls</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Answer common questions and hand off to your team</li>
               </ul>
             </div>
             <div class="what-col brackets">
               <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
               <div class="what-col-head">
-                <h3 class="what-col-name">Digital Marketing</h3>
-                <span class="what-badge alt">GROWTH</span>
+                <h3 class="what-col-name">Workflow automation</h3>
               </div>
               <ul class="what-list">
-                <li class="what-item"><span class="what-check">✓</span> Social media management</li>
-                <li class="what-item"><span class="what-check">✓</span> Content creation</li>
-                <li class="what-item"><span class="what-check">✓</span> Short-form video</li>
-                <li class="what-item"><span class="what-check">✓</span> Lead-generation funnels</li>
-                <li class="what-item"><span class="what-check">✓</span> Email and WhatsApp campaigns</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Send follow-ups and reminders</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Connect your CRM, inbox and calendar</li>
+                <li class="what-item"><span class="what-check" aria-hidden="true">✓</span> Process documents and prepare reports</li>
               </ul>
             </div>
           </div>
           <div class="what-foot-strip">
-            <a href="/provide" class="pill-btn magnetic" data-cursor="VIEW">Explore all 20 systems →</a>
+            <a href="/provide" class="pill-btn magnetic" data-cursor="VIEW">See all services →</a>
           </div>
         </div>
       </section>
@@ -1873,9 +1723,9 @@ __FONT_FACES__
       <section id="keywords" class="home-sec" data-section="CORE MODULES" data-rail="30">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">05 · SYSTEM CORE</span>
-            <h2 class="sec-title">The building blocks of calm operations.</h2>
-            <p class="sec-desc">Interact with the autonomous modules below. Grab and drag cards to test the system boundaries.</p>
+            <span class="sec-kicker scramble-on-scroll">SYSTEM CORE</span>
+            <h2 class="sec-title">Tasks we automate</h2>
+            <p class="sec-desc">Drag the cards to explore.</p>
           </div>
           <div class="physics-container brackets" id="physicsContainer" data-cursor="DRAG">
             <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
@@ -1902,8 +1752,8 @@ __FONT_FACES__
       <section id="how-it-works" class="home-sec" data-section="HOW IT WORKS" data-rail="40">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">06 · HOW IT WORKS</span>
-            <h2 class="sec-title">From busywork to autopilot in five steps.</h2>
+            <span class="sec-kicker scramble-on-scroll">HOW IT WORKS</span>
+            <h2 class="sec-title">How we build your first workflow</h2>
           </div>
           <div class="steps-rail-wrap">
             <div class="rail-line-track">
@@ -1915,7 +1765,7 @@ __FONT_FACES__
                 <span class="step-num">01</span>
                 <div>
                   <h3 class="step-title">Free audit</h3>
-                  <p class="step-desc">We learn how your business runs and where time and leads leak.</p>
+                  <p class="step-desc">Tell us which task takes the most time.</p>
                 </div>
               </div>
               <div class="step-card brackets">
@@ -1923,7 +1773,7 @@ __FONT_FACES__
                 <span class="step-num">02</span>
                 <div>
                   <h3 class="step-title">Map and prioritize</h3>
-                  <p class="step-desc">We chart the workflow and pick the first automation with the fastest payoff.</p>
+                  <p class="step-desc">We agree on the first workflow and what it should do.</p>
                 </div>
               </div>
               <div class="step-card brackets">
@@ -1939,7 +1789,7 @@ __FONT_FACES__
                 <span class="step-num">04</span>
                 <div>
                   <h3 class="step-title">Pilot and test</h3>
-                  <p class="step-desc">A small, measurable pilot. You approve tone and rules before it goes live.</p>
+                  <p class="step-desc">Try the pilot and approve its rules before launch.</p>
                 </div>
               </div>
               <div class="step-card brackets">
@@ -1960,8 +1810,8 @@ __FONT_FACES__
         <div class="sec-inner">
           <div class="systems-slider-header">
             <div>
-              <span class="sec-kicker scramble-on-scroll">07 · SYSTEMS IN ACTION</span>
-              <h2 class="sec-title">Connected intelligence.</h2>
+              <span class="sec-kicker scramble-on-scroll">SYSTEMS IN ACTION</span>
+              <h2 class="sec-title">AI agents and workflows in action</h2>
             </div>
             <div style="display:flex;align-items:center;gap:16px;">
               <span class="what-badge">ILLUSTRATIVE FLOWS</span>
@@ -1984,7 +1834,7 @@ __FONT_FACES__
                 <div class="flow-arrow">↓</div>
                 <div class="flow-node">AI writes reply</div>
                 <div class="flow-arrow">↓</div>
-                <div class="flow-node">Sent in &lt; 1 minute</div>
+                <div class="flow-node">Reply sent</div>
                 <div class="flow-arrow">↓</div>
                 <div class="flow-node">CRM updated</div>
               </div>
@@ -2044,7 +1894,7 @@ __FONT_FACES__
                 <div class="flow-arrow">↓</div>
                 <div class="flow-node">Searches your FAQ</div>
                 <div class="flow-arrow">↓</div>
-                <div class="flow-node">Answers accurately</div>
+                <div class="flow-node">Replies using your FAQ</div>
                 <div class="flow-arrow">↓</div>
                 <div class="flow-node">Hands to human if needed</div>
               </div>
@@ -2097,8 +1947,8 @@ __FONT_FACES__
       <section id="who-we-help" class="home-sec" data-section="WHO WE HELP" data-rail="60">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">08 · WHO WE HELP</span>
-            <h2 class="sec-title">Built for businesses that run on enquiries.</h2>
+            <span class="sec-kicker scramble-on-scroll">WHO WE HELP</span>
+            <h2 class="sec-title">Who we help</h2>
           </div>
           <div class="who-grid">
             <div class="who-card brackets">
@@ -2133,8 +1983,8 @@ __FONT_FACES__
       <section id="packages" class="home-sec" data-section="PACKAGES" data-rail="70">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">09 · PACKAGES</span>
-            <h2 class="sec-title">Predictable scale. Modular deployment.</h2>
+            <span class="sec-kicker scramble-on-scroll">PACKAGES</span>
+            <h2 class="sec-title">Automation packages</h2>
           </div>
           <div class="pkg-grid">
             <div class="pkg-card brackets">
@@ -2154,7 +2004,6 @@ __FONT_FACES__
 
             <div class="pkg-card featured brackets">
               <span class="brk brk-tl"></span><span class="brk brk-tr"></span><span class="brk brk-bl"></span><span class="brk brk-br"></span>
-              <span class="pkg-feat-badge">MOST POPULAR</span>
               <div>
                 <h3 class="pkg-name">Growth</h3>
                 <div class="pkg-scope">Customer experience</div>
@@ -2190,49 +2039,12 @@ __FONT_FACES__
         </div>
       </section>
 
-      <!-- ================= SECTION 10: PROMISES ================= -->
-      <section id="promises" class="home-sec" data-section="HOW WE WORK" data-rail="80">
-        <div class="sec-inner">
-          <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">10 · HOW WE WORK</span>
-            <h2 class="sec-title">Five promises.</h2>
-          </div>
-          <div class="promises-list">
-            <div class="promise-row">
-              <span class="promise-idx">01</span>
-              <span class="promise-title">Outcomes over tech</span>
-              <p class="promise-desc">We talk about leads, hours and revenue, not tools.</p>
-            </div>
-            <div class="promise-row">
-              <span class="promise-idx">02</span>
-              <span class="promise-title">Humans stay in control</span>
-              <p class="promise-desc">Risky steps get a human check, and you approve tone and rules.</p>
-            </div>
-            <div class="promise-row">
-              <span class="promise-idx">03</span>
-              <span class="promise-title">Your data stays yours</span>
-              <p class="promise-desc">We work in your accounts with limited access and an NDA.</p>
-            </div>
-            <div class="promise-row">
-              <span class="promise-idx">04</span>
-              <span class="promise-title">Documented and handed over</span>
-              <p class="promise-desc">Video walkthroughs and simple docs for every system.</p>
-            </div>
-            <div class="promise-row">
-              <span class="promise-idx">05</span>
-              <span class="promise-title">Measured every month</span>
-              <p class="promise-desc">Hours saved, leads captured, bookings made.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= SECTION 11: FAQ ================= -->
       <section id="faq" class="home-sec" data-section="FAQ" data-rail="90">
         <div class="sec-inner">
           <div class="sec-head">
-            <span class="sec-kicker scramble-on-scroll">11 · FAQ</span>
-            <h2 class="sec-title">Answers before we begin.</h2>
+            <span class="sec-kicker scramble-on-scroll">FAQ</span>
+            <h2 class="sec-title">Common questions</h2>
           </div>
           <div class="faq-list">
             <div class="faq-item">
@@ -2299,10 +2111,10 @@ __FONT_FACES__
       <!-- ================= SECTION 13: FINAL CTA ================= -->
       <section id="cta" class="home-sec" data-section="CONTACT" data-rail="100">
         <div class="sec-inner">
-          <span class="sec-kicker scramble-on-scroll">12 · READY WHEN YOU ARE</span>
-          <h2 class="sec-title" style="font-size:clamp(36px, 6vw, 72px);max-width:900px;">Let's automate the boring parts.</h2>
+          <span class="sec-kicker scramble-on-scroll">READY WHEN YOU ARE</span>
+          <h2 class="sec-title" style="font-size:clamp(36px, 6vw, 72px);max-width:900px;">Tell us what you want to automate</h2>
           <div class="cta-actions">
-            <a href="/contact" class="cta-btn magnetic" data-cursor="OPEN">Book a free automation audit →</a>
+            <a href="/contact" class="cta-btn magnetic" data-cursor="OPEN">Request a demo →</a>
             <a href="mailto:duolism02@gmail.com" class="cta-email magnetic">duolism02@gmail.com</a>
           </div>
         </div>
@@ -2312,7 +2124,7 @@ __FONT_FACES__
     <!-- FOOTER -->
     <footer>
       <div class="footer-inner">
-        <div class="footer-statement" id="footerStatement" aria-label="Calm, ordered, autonomous.">
+        <div class="footer-statement" id="footerStatement" aria-label="AI agents and workflow automation">
           <!-- Dynamically populated with individual letters for lift effect -->
         </div>
 
@@ -2323,7 +2135,7 @@ __FONT_FACES__
           </div>
 
           <div class="footer-links">
-            <a href="/provide" class="scramble-hover">What We Provide</a>
+            <a href="/provide" class="scramble-hover">AI Agents &amp; Automation</a>
             <a href="/contact" class="scramble-hover">Contact</a>
             <a href="/privacy">Privacy Policy</a>
             <a href="/terms">Terms of Service</a>
@@ -2597,7 +2409,7 @@ __FONT_FACES__
           title: 'Five-Step Autopilot Engineering',
           desc: 'From busywork to autopilot in five measured, risk-free steps.',
           items: ['01 Free stack audit', '02 Map and prioritize highest payoff', '03 Build and connect inside existing tools', '04 Pilot and test with approved rules', '05 Launch and monthly telemetry tuning'],
-          ctaText: 'Book an audit →',
+          ctaText: 'Request a demo →',
           ctaHref: '/contact'
         }
       };
@@ -2798,7 +2610,7 @@ __FONT_FACES__
       /* ==================== FOOTER LETTER LIFT (K) ==================== */
       const footerStatement = document.getElementById('footerStatement');
       if (footerStatement) {
-        const text = 'CALM, ORDERED, AUTONOMOUS.';
+        const text = 'AI AGENTS & AUTOMATION';
         footerStatement.innerHTML = Array.from(text).map(char => {
           if (char === ' ') return '&nbsp;';
           return `<span class="footer-letter">${char}</span>`;
@@ -2807,8 +2619,8 @@ __FONT_FACES__
 
       /* ==================== RIGHT RAIL DOT TRACKING ==================== */
       const sectionOrder = [
-        'intro', 'problem', 'what-we-do', 'keywords', 'how-it-works',
-        'systems', 'who-we-help', 'packages', 'promises', 'faq', 'cta'
+        'intro', 'what-we-do', 'keywords', 'how-it-works',
+        'systems', 'who-we-help', 'packages', 'faq', 'cta'
       ];
       const railDotsEl = document.getElementById('railDots');
       const railFloat = document.getElementById('railFloat');

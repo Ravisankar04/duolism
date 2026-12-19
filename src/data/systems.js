@@ -10,14 +10,14 @@ export const SYSTEMS_DATA = [
     category: 'leads-sales',
     categoryLabel: 'Leads & Sales',
     title: 'Instant lead responder',
-    description: 'Every new form, ad or portal lead gets a personal reply in under a minute and lands in the CRM.'
+    description: 'Replies to new leads from forms, ads or portals and saves them to your CRM.'
   },
   {
     number: '02',
     category: 'leads-sales',
     categoryLabel: 'Leads & Sales',
     title: 'AI lead qualifier',
-    description: 'Asks budget, timeline and need, scores the lead and routes hot ones to a human.'
+    description: 'Asks about budget, timing and needs, then routes qualified leads to your team.'
   },
   {
     number: '03',
@@ -38,7 +38,7 @@ export const SYSTEMS_DATA = [
     category: 'leads-sales',
     categoryLabel: 'Leads & Sales',
     title: 'Follow-up and lead reactivation sequences',
-    description: 'Multi-touch nurture, plus campaigns that revive old leads.'
+    description: 'Follows up with new enquiries and reconnects with older leads.'
   },
   {
     number: '06',
@@ -89,7 +89,7 @@ export const SYSTEMS_DATA = [
     category: 'customers',
     categoryLabel: 'Customers',
     title: 'Reminders and no-show reduction',
-    description: 'SMS or WhatsApp confirmations, reminders, waitlist fill.'
+    description: 'Sends SMS or WhatsApp reminders and lets people on the waitlist know when a slot opens.'
   },
 
   // OPERATIONS (6)
@@ -119,7 +119,7 @@ export const SYSTEMS_DATA = [
     category: 'operations',
     categoryLabel: 'Operations',
     title: 'Internal knowledge assistant',
-    description: 'Staff ask questions and get answers from SOPs, Drive or Notion.'
+    description: 'Answers staff questions using your guides, Google Drive or Notion.'
   },
   {
     number: '17',
@@ -149,7 +149,7 @@ export const SYSTEMS_DATA = [
     category: 'marketing',
     categoryLabel: 'Marketing',
     title: 'Social DM and comment responder',
-    description: 'Replies instantly, captures contact details, tags leads.'
+    description: 'Answers social messages and comments, saves contact details and tags leads.'
   }
 ];
 
