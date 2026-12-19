@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lead intake demo | Duolism</title>
+  <style>
+    :root { color-scheme:dark; font:16px/1.55 system-ui,sans-serif; background:#190e13; color:#f9edf1 }
+    * { box-sizing:border-box }
+    body { max-width:45rem; margin:auto; padding:clamp(1rem,5vw,3rem) }
+    a { color:#f8b9ca }
+    h1 { font-size:clamp(2rem,6vw,3.8rem); line-height:1; letter-spacing:-.04em; margin:1.2rem 0 .6rem }
+    p { color:#ead7de }
+    form, section { border:1px solid #906376; padding:1.35rem; margin-top:1rem; background:#26151e }
+    button { display:inline-block; padding:.6rem 1rem; min-height:44px; margin:.2rem; border:1px solid #906376; background:#411b2c; color:inherit; font:inherit; cursor:pointer }
+    button:focus-visible, a:focus-visible { outline:2px solid #f8b9ca; outline-offset:3px }
+    ol { padding-left:1.4rem }
+  </style>
+</head>
+<body>
+  <a href="/">Duolism</a>
+  <main>
+    <h1>From enquiry to follow-up</h1>
+    <p>Try a home-services lead intake using fictional records. This browser example previews the routing rules without sending messages or connecting a CRM.</p>
+    <form id="scenarios" aria-label="Choose a sample enquiry">
+      <button type="submit" name="scenario" value="standard">New service enquiry</button>
+      <button type="submit" name="scenario" value="duplicate">Repeated submission</button>
+      <button type="submit" name="scenario" value="urgent">Urgent request</button>
+      <button type="submit" name="scenario" value="noConsent">No SMS consent</button>
+    </form>
+    <section aria-labelledby="result-title">
+      <h2 id="result-title">Workflow result</h2>
+      <div id="result" aria-live="polite">Choose a sample enquiry to see what happens.</div>
+    </section>
+    <p><a href="/contact">Discuss an automation pilot</a></p>
+  </main>
+  <script>
+    const handled = new Set(['demo-repeat']);
+    const samples = {
+      standard: { id: 'demo-repair', issue: 'No heat, request a repair visit', urgency: 'routine', consent: true },
+      duplicate: { id: 'demo-repeat', issue: 'Repeat of a submitted quote request', urgency: 'routine', consent: true },
+      urgent: { id: 'demo-urgent', issue: 'Active leak, customer requests urgent help', urgency: 'urgent', consent: false },
+      noConsent: { id: 'demo-no-sms', issue: 'Request a maintenance visit', urgency: 'routine', consent: false },
+    };
+
+    function route(enquiry) {
+      if (handled.has(enquiry.id)) return ['Recognize the same request ID.', 'Skip duplicate record and follow-up.'];
+      handled.add(enquiry.id);
+      const steps = ['Save the enquiry under its request ID.'];
+      steps.push(enquiry.urgency === 'urgent'
+        ? 'Notify the on-call person for manual handling.'
+        : 'Assign the enquiry to the booking team.');
+      steps.push(enquiry.consent ? 'Queue an approved acknowledgement.' : 'Skip SMS because consent is absent.');
+      return steps;
+    }
+
+    document.getElementById('scenarios').addEventListener('submit', event => {
+      event.preventDefault();
+      const enquiry = samples[event.submitter.value];
+      const summary = document.createElement('p');
+      summary.textContent = enquiry.issue;
+      const list = document.createElement('ol');
+      for (const step of route(enquiry)) {
+        const item = document.createElement('li');
+        item.textContent = step;
+        list.append(item);
+      }
+      document.getElementById('result').replaceChildren(summary, list);
+    });
+  </script>
+</body>
+</html>
